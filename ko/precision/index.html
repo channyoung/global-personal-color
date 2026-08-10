@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정밀 퍼스널 컬러 진단 (12타입) | Find Your Personal Color</title>
+    <meta name="description" content="17가지 질문으로 웜쿨, 명도, 채도까지 3차원으로 분석하는 정밀 퍼스널 컬러 진단. 봄/여름/가을/겨울을 각각 3타입씩, 총 12타입으로 세분화합니다.">
+    <link rel="canonical" href="https://findyourpersonalcolor.com/ko/precision/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="정밀 퍼스널 컬러 진단 (12타입)">
+    <meta property="og:description" content="17가지 질문으로 명도·채도까지 분석하는 정밀 진단. 12타입으로 세분화된 결과를 확인하세요.">
+    <meta property="og:url" content="https://findyourpersonalcolor.com/ko/precision/">
+    <meta property="og:image" content="https://findyourpersonalcolor.com/images/og-image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --canvas:#F3EFE6; --card:#FBF9F4; --ink:#2B2420; --ink-soft:#6E6156; --ink-faint:#9A9082;
+            --brand:#6B3F4D; --brand-soft:#EADFE1;
+            --border:rgba(43,36,32,0.12); --border-strong:rgba(43,36,32,0.22);
+        }
+        *{box-sizing:border-box;}
+        body{margin:0;background:var(--canvas);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+        .serif{font-family:'Fraunces',serif;}
+        .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+        a{color:inherit;}
+        .hidden{display:none !important;}
+
+        header{padding:26px 0 0;}
+        .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+        .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;}
+        .back-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;}
+        .back-link:hover{color:var(--brand);}
+
+        .crumb{font-size:0.8rem;color:var(--ink-faint);margin:28px 0 0;}
+        .crumb a{text-decoration:none;color:var(--ink-faint);}
+        .crumb a:hover{color:var(--brand);}
+
+        .intro{padding:20px 0 40px;text-align:center;max-width:640px;margin:0 auto;}
+        .intro .tag{display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-bottom:18px;}
+        .intro h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.1rem;margin:0 0 14px;letter-spacing:-0.01em;}
+        .intro p{color:var(--ink-soft);font-size:0.98rem;}
+
+        .card-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;max-width:640px;margin:0 auto 60px;}
+        h3.panel-title{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;margin:0 0 8px;text-align:center;}
+        p.panel-sub{text-align:center;color:var(--ink-soft);font-size:0.92rem;margin:0 0 22px;}
+
+        .btn{display:block;width:100%;padding:15px;background:var(--ink);color:var(--canvas);border:none;border-radius:10px;font-size:0.96rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;text-align:center;margin-top:14px;}
+        .btn:hover{background:var(--brand);transform:translateY(-1px);}
+        .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--border-strong);}
+        .btn-secondary:hover{background:var(--border);color:var(--ink);}
+
+        .progress-container{background:var(--border);border-radius:10px;height:6px;width:100%;margin-bottom:10px;overflow:hidden;}
+        #p-progress{background:var(--brand);height:100%;width:0%;transition:width .3s ease;}
+        .progress-label{text-align:right;font-size:0.75rem;color:var(--ink-faint);margin-bottom:14px;}
+        #p-question-text{font-family:'Fraunces',serif;font-weight:500;font-size:1.1rem;text-align:center;margin:0 0 4px;}
+        #p-answer-buttons{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+        #p-answer-buttons .btn{background:var(--canvas);color:var(--ink);text-align:left;padding:15px 18px;border:1px solid var(--border);margin-top:0;font-weight:500;}
+        #p-answer-buttons .btn:hover{border-color:var(--brand);background:var(--brand-soft);transform:none;}
+
+        .badge{display:inline-block;padding:6px 16px;background:var(--ink);color:var(--canvas);border-radius:20px;font-weight:600;font-size:1.05rem;margin-bottom:6px;font-family:'Fraunces',serif;}
+        #p-result-sub{text-align:center;color:var(--ink-faint);font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:16px;}
+        #p-palette{display:flex;gap:14px;margin:18px 0;justify-content:center;}
+        #p-result-desc{text-align:center;color:var(--ink-soft);font-size:0.94rem;}
+        #p-result-tag{text-align:center;}
+
+        .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto 60px;padding:0 24px;}
+        .type-grid .t{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;font-size:0.78rem;color:var(--ink-soft);}
+        @media (max-width:700px){.type-grid{grid-template-columns:repeat(2,1fr);}}
+
+        footer{padding:40px 0 56px;text-align:center;}
+        footer a{color:var(--ink-soft);text-decoration:none;font-size:0.85rem;}
+        footer a:hover{color:var(--brand);}
+    </style>
+</head>
+<body>
+    <header class="wrap">
+        <div class="nav">
+            <a href="/ko/" class="logo">Find Your Personal Color</a>
+            <a href="/ko/" class="back-link">&larr; 홈으로</a>
+        </div>
+    </header>
+
+    <div class="wrap crumb"><a href="/ko/">홈</a> / 정밀 진단</div>
+
+    <section class="intro">
+        <span class="tag">PRECISION DIAGNOSIS</span>
+        <h1 class="serif">정밀 퍼스널 컬러 진단<br>— 12타입</h1>
+        <p>기본 4타입 진단이 웜/쿨만 본다면, 이 정밀 진단은 <strong>명도(밝기)</strong>와 <strong>채도(선명함)</strong>까지 더해 3차원으로 분석해요. 17개 질문, 약 3분 소요.</p>
+    </section>
+
+    <section class="wrap" id="p-quiz-container">
+        <div class="card-panel">
+            <div id="p-start-view">
+                <h3 class="panel-title">🎨 정밀 진단 시작하기</h3>
+                <p class="panel-sub">17개 질문에 답하면 봄/여름/가을/겨울 각 3타입씩, 총 12타입 중 나의 타입을 알려드려요.</p>
+                <button id="p-start-btn" class="btn">정밀 진단 시작하기</button>
+            </div>
+
+            <div id="p-question-view" class="hidden">
+                <div class="progress-container"><div id="p-progress"></div></div>
+                <div class="progress-label" id="p-progress-label">1 / 17</div>
+                <h3 id="p-question-text">Question Loading...</h3>
+                <div id="p-answer-buttons"></div>
+            </div>
+
+            <div id="p-result-view" class="hidden">
+                <h3 class="panel-title">🎉 당신의 정밀 진단 결과</h3>
+                <div id="p-result-tag"></div>
+                <div id="p-result-sub"></div>
+                <p id="p-result-desc"></p>
+                <div id="p-palette"></div>
+                <button id="p-restart-btn" class="btn btn-secondary">다시 진단하기</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap" style="text-align:center;margin-bottom:20px;">
+        <h2 class="serif" style="font-size:1.3rem;">12가지 타입 한눈에 보기</h2>
+    </section>
+    <div class="type-grid">
+        <div class="t">라이트 스프링</div><div class="t">트루 스프링</div><div class="t">브라이트 스프링</div><div class="t">라이트 서머</div>
+        <div class="t">트루 서머</div><div class="t">소프트 서머</div><div class="t">소프트 오텀</div><div class="t">트루 오텀</div>
+        <div class="t">딥 오텀</div><div class="t">딥 윈터</div><div class="t">트루 윈터</div><div class="t">브라이트 윈터</div>
+    </div>
+
+    <footer class="wrap">
+        <a href="/ko/">← 기본 진단으로 돌아가기</a>
+    </footer>
+
+    <script src="precision.js"></script>
+</body>
+</html>
