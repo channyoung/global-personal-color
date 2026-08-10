@@ -68,6 +68,9 @@
         #p-palette{display:flex;gap:14px;margin:18px 0;justify-content:center;}
         #p-result-desc{text-align:center;color:var(--ink-soft);font-size:0.94rem;}
         #p-result-tag{text-align:center;}
+        .match-guide-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0;}
+        .match-guide-links a{font-size:0.82rem;font-weight:600;color:var(--ink);background:var(--canvas);border:1px solid var(--border);padding:9px 14px;border-radius:20px;text-decoration:none;transition:all .15s ease;}
+        .match-guide-links a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
 
         .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto 28px;padding:0 24px;}
         .type-grid .t{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;font-size:0.78rem;color:var(--ink-soft);font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;}
@@ -117,6 +120,11 @@
                 <div id="p-result-sub"></div>
                 <p id="p-result-desc"></p>
                 <div id="p-palette"></div>
+                <div class="match-guide-links">
+                    <a href="/ko/guide/hair-color-guide.html">💇 헤어컬러 가이드</a>
+                    <a href="/ko/guide/lipstick-color-guide.html">💄 립컬러 가이드</a>
+                    <a href="/ko/guide/clothing-color-guide.html">👗 의상컬러 가이드</a>
+                </div>
                 <button id="p-restart-btn" class="btn btn-secondary">다시 진단하기</button>
             </div>
         </div>

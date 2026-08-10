@@ -166,6 +166,9 @@
         .badge{display:inline-block;padding:6px 16px;background:var(--ink);color:var(--canvas);border-radius:20px;font-weight:600;font-size:1.05rem;margin-bottom:14px;font-family:'Fraunces',serif;}
         #color-palette-display{display:flex;gap:13px;margin:18px 0;justify-content:center;}
         #best-color-title,#match-guide-title{font-family:'Fraunces',serif;font-weight:500;font-size:1.02rem;text-align:center;margin:22px 0 12px;color:var(--ink);}
+        .match-guide-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+        .match-guide-links a{font-size:0.82rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--border);padding:9px 14px;border-radius:20px;text-decoration:none;transition:all .15s ease;}
+        .match-guide-links a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
         #result-description{text-align:center;color:var(--ink-soft);font-size:0.94rem;}
         #result-tags{text-align:center;}
 
@@ -285,6 +288,11 @@
                 <h4 id="best-color-title"></h4>
                 <div id="color-palette-display"></div>
                 <h4 id="match-guide-title"></h4>
+                <div class="match-guide-links">
+                    <a href="/ko/guide/hair-color-guide.html">💇 헤어컬러 가이드</a>
+                    <a href="/ko/guide/lipstick-color-guide.html">💄 립컬러 가이드</a>
+                    <a href="/ko/guide/clothing-color-guide.html">👗 의상컬러 가이드</a>
+                </div>
                 <button id="restart-btn" class="btn btn-secondary">다시 테스트하기</button>
                 <a href="/ko/precision/" class="btn" style="text-decoration:none;margin-top:10px;">🔬 더 정밀한 진단 받아보기 (12타입)</a>
             </div>
