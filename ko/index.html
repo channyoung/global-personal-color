@@ -109,7 +109,10 @@
         @media (max-width:860px){.cta-row{justify-content:center;}}
         .btn-primary{font-family:'Inter',sans-serif;font-weight:600;font-size:0.95rem;background:var(--ink);color:var(--canvas);border:none;padding:15px 28px;border-radius:10px;cursor:pointer;letter-spacing:-0.01em;transition:transform .15s ease, background .15s ease;}
         .btn-primary:hover{background:var(--brand);transform:translateY(-1px);}
-        .cta-note{font-size:0.8rem;color:var(--ink-faint);}
+        .btn-outline{display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:0.95rem;background:transparent;color:var(--ink);border:1.5px solid var(--border-strong);padding:13.5px 26px;border-radius:10px;cursor:pointer;text-decoration:none;letter-spacing:-0.01em;transition:all .15s ease;}
+        .btn-outline:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);transform:translateY(-1px);}
+        .cta-note{font-size:0.8rem;color:var(--ink-faint);width:100%;}
+        @media (max-width:860px){.cta-note{width:auto;}}
 
         .fan{position:relative;height:300px;display:flex;align-items:center;justify-content:center;}
         .fcard{position:absolute;width:140px;height:196px;border-radius:14px;box-shadow:0 12px 28px rgba(43,36,32,0.14);display:flex;flex-direction:column;justify-content:space-between;padding:16px 15px;transition:transform .35s cubic-bezier(.2,.8,.2,1);border:1px solid rgba(255,255,255,0.5);}
@@ -223,7 +226,8 @@
             <p class="lede">타고난 피부·눈동자·머리카락의 색을 4가지 계절로 진단하고, 당신에게 가장 잘 어울리는 컬러 팔레트를 찾아드립니다.</p>
             <div class="cta-row">
                 <button class="btn-primary" onclick="startQuiz();document.getElementById('quiz-container').scrollIntoView({behavior:'smooth'});">무료로 진단 시작하기</button>
-                <span class="cta-note">4문항 · 소요시간 1분</span>
+                <a href="/ko/precision/" class="btn-outline">🔬 정밀 진단 (12타입)</a>
+                <span class="cta-note">무료 진단 4문항 · 1분&nbsp;&nbsp;|&nbsp;&nbsp;정밀 진단 17문항 · 3분</span>
             </div>
         </div>
         <div class="fan">
