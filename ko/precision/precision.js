@@ -320,3 +320,42 @@ function showResult() {
 
     document.getElementById('p-quiz-container').scrollIntoView({ behavior: 'smooth' });
 }
+
+// ============================================================
+// 12타입 한눈에 보기 그리드 — 퀴즈 결과와 무관하게, 각 타입 버튼을 누르면
+// 아래 상세 패널에 팔레트+설명을 보여준다. (기존 results 데이터 재사용)
+// ============================================================
+const typeGrid = document.getElementById('p-type-grid');
+const typeDetail = document.getElementById('p-type-detail');
+
+if (typeGrid && typeDetail) {
+    typeGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.t');
+        if (!btn) return;
+
+        typeGrid.querySelectorAll('.t').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const data = results[btn.dataset.type];
+        if (!data) return;
+
+        document.getElementById('p-type-detail-tag').innerHTML = `<span class="badge">${data.title}</span>`;
+        document.getElementById('p-type-detail-sub').innerText = data.sub;
+        document.getElementById('p-type-detail-desc').innerText = data.desc;
+
+        const zone = document.getElementById('p-type-detail-palette');
+        zone.innerHTML = "";
+        data.colors.forEach(clr => {
+            const circle = document.createElement('div');
+            circle.style.width = "44px";
+            circle.style.height = "44px";
+            circle.style.borderRadius = "50%";
+            circle.style.backgroundColor = clr;
+            circle.style.boxShadow = "0 3px 6px rgba(0,0,0,0.12)";
+            zone.appendChild(circle);
+        });
+
+        typeDetail.style.display = "block";
+        typeDetail.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+}
