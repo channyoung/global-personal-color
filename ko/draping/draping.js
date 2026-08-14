@@ -74,6 +74,7 @@ let capturedDataURL = null;
 let naturalW = 0, naturalH = 0;
 let calib = { cx: 0.5, cy: 0.42, r: 0.22 }; // 자연 이미지 대비 비율(0~1)로 저장
 let mode = 'single'; // 'single' | 'compare'
+let immersiveMode = false;
 let slotA = { type: null, color: null };
 let slotB = { type: null, color: null };
 
@@ -103,6 +104,7 @@ const calibConfirmBtn = document.getElementById('d-calib-confirm-btn');
 const drapeCanvas = document.getElementById('d-drape-canvas');
 const modeSingleBtn = document.getElementById('d-mode-single');
 const modeCompareBtn = document.getElementById('d-mode-compare');
+const modeImmersiveBtn = document.getElementById('d-mode-immersive');
 const slotALabel = document.getElementById('d-slot-a-label');
 const typeGridA = document.getElementById('d-type-grid-a');
 const swatchRowA = document.getElementById('d-swatch-row-a');
@@ -294,8 +296,61 @@ calibConfirmBtn.addEventListener('click', () => {
         r: r / stageW
     };
 
-    goToStep3();
+    calibConfirmBtn.disabled = true;
+    calibConfirmBtn.innerText = '사진 다듬는 중...';
+
+    cropToBustFrame().then(() => {
+        calibConfirmBtn.disabled = false;
+        calibConfirmBtn.innerText = '위치 확정하고 시작하기';
+        goToStep3();
+    });
 });
+
+// 얼굴이 항상 프레임의 일정 비율을 차지하도록 자동으로 확대/크롭한다.
+// (원본 사진이 상반신 전체를 담고 있든 얼굴 클로즈업이든, 크롭 후에는
+//  얼굴 지름이 항상 프레임 가로폭의 약 15%가 되도록 통일 -> 드레이프 천이
+//  매번 일관되고 충분히 크게 보이게 됨)
+function cropToBustFrame() {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+            const r = calib.r; // 원본 이미지 가로폭 대비 얼굴 반지름 비율
+
+            let cropW = Math.min(1, r * 6.5);
+            let cropLeft = calib.cx - cropW / 2;
+            cropLeft = Math.max(0, Math.min(1 - cropW, cropLeft));
+
+            const topFrac = Math.max(0, calib.cy - r * 2.0);
+            const bottomFrac = Math.min(1, calib.cy + r * 3.8);
+
+            const cropLeftPx = cropLeft * naturalW;
+            const cropWPx = cropW * naturalW;
+            const cropTopPx = topFrac * naturalH;
+            const cropHPx = (bottomFrac - topFrac) * naturalH;
+
+            if (cropWPx < 10 || cropHPx < 10) { resolve(); return; }
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = Math.round(cropWPx);
+            outCanvas.height = Math.round(cropHPx);
+            const octx = outCanvas.getContext('2d');
+            octx.drawImage(img, cropLeftPx, cropTopPx, cropWPx, cropHPx, 0, 0, outCanvas.width, outCanvas.height);
+
+            capturedDataURL = outCanvas.toDataURL('image/jpeg', 0.92);
+            naturalW = outCanvas.width;
+            naturalH = outCanvas.height;
+
+            calib = {
+                cx: (calib.cx - cropLeft) / cropW,
+                cy: (calib.cy - topFrac) / (bottomFrac - topFrac),
+                r: r / cropW
+            };
+            resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = capturedDataURL;
+    });
+}
 
 // ============================================================
 // Step 3: 드레이핑 체험
@@ -337,6 +392,12 @@ modeCompareBtn.addEventListener('click', () => {
     slotALabel.innerText = '왼쪽 컬러 (A)';
     if (!slotB.type) setSlot('b', 'trueWinter', 0);
     else renderDrape();
+});
+
+modeImmersiveBtn.addEventListener('click', () => {
+    immersiveMode = !immersiveMode;
+    modeImmersiveBtn.classList.toggle('active', immersiveMode);
+    renderDrape();
 });
 
 typeGridA.addEventListener('click', (e) => {
@@ -429,25 +490,65 @@ function renderDrape() {
         const cy = calib.cy * ch;
         const r = calib.r * cw;
 
-        if (mode === 'single') {
-            drawHalfDrape(ctx, cx, cy, r, cw, ch, slotA.color || '#cccccc', 'left');
-            drawHalfDrape(ctx, cx, cy, r, cw, ch, slotA.color || '#cccccc', 'right');
-        } else {
-            drawHalfDrape(ctx, cx, cy, r, cw, ch, slotA.color || '#cccccc', 'left');
-            drawHalfDrape(ctx, cx, cy, r, cw, ch, slotB.color || '#cccccc', 'right');
+        const colorLeft = slotA.color || '#cccccc';
+        const colorRight = mode === 'single' ? (slotA.color || '#cccccc') : (slotB.color || '#cccccc');
+
+        if (immersiveMode) {
+            drawImmersiveWash(ctx, cx, cy, r, cw, ch, colorLeft, colorRight);
         }
+
+        drawHalfDrape(ctx, cx, cy, r, cw, ch, colorLeft, 'left');
+        drawHalfDrape(ctx, cx, cy, r, cw, ch, colorRight, 'right');
     };
     img.src = capturedDataURL;
+}
+
+// 얼굴 주변 전체를 은은하게 물들이는 배경 워시 (몰입 모드).
+// 얼굴 바로 위는 투명하게 비워서 피부톤은 그대로 보이게 하고,
+// 바깥으로 갈수록 점점 진해지는 방사형 그라데이션으로 "공간 전체가
+// 그 컬러 분위기에 잠긴" 느낌을 준다. 좌/우를 다른 색으로 비교할 수 있도록
+// 캔버스를 반으로 나눠 클리핑해서 그린다.
+function drawImmersiveWash(ctx, cx, cy, r, canvasW, canvasH, colorLeft, colorRight) {
+    const maxR = Math.sqrt(canvasW * canvasW + canvasH * canvasH) / 2;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, cx, canvasH);
+    ctx.clip();
+    let grad = ctx.createRadialGradient(cx, cy, r * 1.3, cx, cy, maxR);
+    grad.addColorStop(0, hexToRgba(colorLeft, 0));
+    grad.addColorStop(1, hexToRgba(colorLeft, 0.55));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvasW, canvasH);
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cx, 0, canvasW - cx, canvasH);
+    ctx.clip();
+    grad = ctx.createRadialGradient(cx, cy, r * 1.3, cx, cy, maxR);
+    grad.addColorStop(0, hexToRgba(colorRight, 0));
+    grad.addColorStop(1, hexToRgba(colorRight, 0.55));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvasW, canvasH);
+    ctx.restore();
+}
+
+function hexToRgba(hex, alpha) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 function drawHalfDrape(ctx, cx, cy, r, canvasW, canvasH, color, side) {
     const sign = side === 'left' ? -1 : 1;
 
-    const chinX = cx + sign * r * 0.15;
-    const chinY = cy + r * 1.05;
-    const shoulderX = cx + sign * r * 2.3;
-    const shoulderY = cy + r * 2.6;
-    const bottomOuterX = cx + sign * r * 2.7;
+    const chinX = cx + sign * r * 0.18;
+    const chinY = cy + r * 0.82;
+    const shoulderX = cx + sign * r * 2.6;
+    const shoulderY = cy + r * 2.85;
+    const bottomOuterX = cx + sign * r * 3.0;
     const bottomInnerX = cx + sign * r * 0.05;
 
     ctx.save();
@@ -460,15 +561,15 @@ function drawHalfDrape(ctx, cx, cy, r, canvasW, canvasH, color, side) {
     ctx.beginPath();
     ctx.moveTo(chinX, chinY);
     ctx.bezierCurveTo(
-        cx + sign * r * 1.0, cy + r * 1.3,
-        cx + sign * r * 1.9, cy + r * 1.85,
+        cx + sign * r * 1.1, cy + r * 1.1,
+        cx + sign * r * 2.1, cy + r * 2.05,
         shoulderX, shoulderY
     );
     ctx.lineTo(bottomOuterX, canvasH);
     ctx.lineTo(bottomInnerX, canvasH);
     ctx.bezierCurveTo(
-        cx + sign * r * 0.25, cy + r * 2.5,
-        cx + sign * r * 0.12, cy + r * 1.75,
+        cx + sign * r * 0.3, cy + r * 2.7,
+        cx + sign * r * 0.15, cy + r * 1.5,
         chinX, chinY
     );
     ctx.closePath();
@@ -491,8 +592,8 @@ function drawHalfDrape(ctx, cx, cy, r, canvasW, canvasH, color, side) {
     ctx.beginPath();
     ctx.moveTo(chinX, chinY);
     ctx.bezierCurveTo(
-        cx + sign * r * 1.0, cy + r * 1.3,
-        cx + sign * r * 1.9, cy + r * 1.85,
+        cx + sign * r * 1.1, cy + r * 1.1,
+        cx + sign * r * 2.1, cy + r * 2.05,
         shoulderX, shoulderY
     );
     ctx.stroke();
