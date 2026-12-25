@@ -7,4 +7,4 @@ State on 2026-12-26: live on Cloudflare from the `cloudflare` branch (Workers pr
 - DNS on 2026-12-26 (nameservers at Porkbun): A 216.198.79.1; TXT google-site-verification and TXT pinterest-site-verification (keep both); MX fwd1/fwd2.porkbun.com and SPF (replace with Cloudflare Email Routing for contact@); a wildcard CNAME to Porkbun parking (drop it). www is broken today: add a redirect to the main address.
 - Turn off: Real User Measurements, managed robots.txt changes.
 - Pinterest plan: `src/plan.py`, 21 pins, one a day.
-- `src/theme.py` writes the proposed whole-site look to a separate folder. Not live.
+- `src/theme.py` applies the whole-site look at the end of the build (live since 2026-12-26). To go back to the old look, remove its line in `build2.py`.

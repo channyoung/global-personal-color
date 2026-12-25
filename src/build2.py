@@ -97,6 +97,7 @@ for l in ('ko','en','ja','es','de','pt','zh'): sub(f'{l}/index.html','overflow-x
 # ---- Cloudflare project
 nf=shell('/404.html','Page not found | Find Your Personal Color','This page does not exist or has moved. Start again from the color quiz, the 12 season palettes or the guides on this site.','    <main class="wrap"><div class="article-header"><h1 class="serif">We could not find that page</h1></div><div class="article-body"><p>It may have moved. Try the <a href="/en/precision/">12-season quiz</a>, the <a href="/en/seasons/">season palettes</a> or the <a href="/en/guide/">guides</a>.</p></div></main>',crumb='Not found')
 wr('404.html',re.sub(r'\s*<link rel="canonical"[^>]*>','',nf).replace('content="index, follow, max-image-preview:large"','content="noindex"'))
+exec(open(H+'/theme.py').read(),{'DST':P})
 dirs=sorted('/'+os.path.relpath(os.path.dirname(f),P) for f in glob.glob(P+'/*/**/index.html',recursive=True))
 wr('_redirects',''.join(f'{d} {d}/ 301\n{d}/ {d}/index.html 200\n' for d in dirs))
 wr('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/images/*\n  Cache-Control: public, max-age=604800\n')

@@ -13,7 +13,7 @@ def side(x,y,w,L,c,kind='knit',label='',fs=33,font='Fa',hook='#8D8A86'):
     hem={'knit':0,'coat':10,'dress':26,'shirt':-4}[kind]; b=a+hem
     o.append(f'<path d="M{x-11} {y}Q{x-a*.95:.0f} {y+16} {x-a:.0f} {y+74}L{x-b:.0f} {y+L-14}Q{x-b*.5:.0f} {y+L+8} {x} {y+L-4}T{x+b:.0f} {y+L-12}L{x+a:.0f} {y+74}Q{x+a*.95:.0f} {y+16} {x+11} {y}Z" fill="{dk(c,.09)}"/>')
     sl={'knit':.93,'coat':.70,'dress':.30,'shirt':.90}[kind]*L; s=a*.80
-    if kind=='dress': o.append(f'<path d="M{x-a*.98:.0f} {y+L*.31:.0f}H{x+a*.98:.0f}" stroke="{e}" stroke-opacity=".5" stroke-width="4"/>');o.append(f'<path d="M{x-a*.5:.0f} {y+L*.32:.0f}L{x-b*.62:.0f} {y+L-6}M{x+a*.42:.0f} {y+L*.32:.0f}L{x+b*.5:.0f} {y+L-6}M{x} {y+L*.36:.0f}V{y+L-4}" stroke="{e}" stroke-opacity=".45" stroke-width="3" fill="none"/>')
+    if kind=='dress': o.append(f'<path d="M{x-a*.98:.0f} {y+L*.31:.0f}H{x+a*.98:.0f}" stroke="{e}" stroke-opacity=".5" stroke-width="4"/>');o.append(f'<path d="M{x-a*.5:.0f} {y+L*.32:.0f}L{x-b*.6:.0f} {y+L-12}M{x+a*.42:.0f} {y+L*.32:.0f}L{x+b*.47:.0f} {y+L-20}M{x} {y+L*.36:.0f}V{y+L-10}" stroke="{e}" stroke-opacity=".45" stroke-width="3" fill="none"/>')
     o.append(f'<path d="M{x-9} {y+4}Q{x-s:.0f} {y+20} {x-s:.0f} {y+80}L{x-s*.90:.0f} {y+sl:.0f}H{x+s*.90:.0f}L{x+s:.0f} {y+80}Q{x+s:.0f} {y+20} {x+9} {y+4}Z" fill="{c}" stroke="{e}" stroke-opacity=".45" stroke-width="2.5"/>')
     o.append(f'<path d="M{x-s*.55:.0f} {y+34}Q{x-s*.78:.0f} {y+60} {x-s*.74:.0f} {y+sl*.86:.0f}" stroke="{l}" stroke-width="4" fill="none" stroke-linecap="round" stroke-opacity=".75"/>')
     if kind=='knit':
