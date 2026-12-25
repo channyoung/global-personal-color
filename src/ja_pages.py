@@ -2,54 +2,17 @@
 import re as _r, glob as _g
 import ja_data as J
 JT=J.TYPE; jl=lambda k:JT[k][0]
-def jtile(c):
-    a=tile(c); b=a.replace(E(nm(c))+'<small>',J.TW(c.split('#')[0])+'<small>'); assert a!=b,c; return b
-jart=lambda k,u:art(k,u).replace(S[k]['name']+' colors as clothes on a rail',jl(k)+'の色の服がかかったラック')
-# ---- 12-type quiz with every palette on the same page
-FT={'イエベ春':'暖かくて澄んだ色のグループです。3タイプは、淡さと鮮やかさが違います。','ブルベ夏':'涼しげでやわらかい色のグループです。淡い色からスモーキーな色まであります。','イエベ秋':'暖かくて深みのある色のグループです。くすんだ色から、とても濃い色まであります。','ブルベ冬':'冷たくてはっきりした色のグループです。濃い色、氷のような淡い色、鮮やかな色があります。'}
-def jtype(k):
-    n,al,tag,desc,hair,metal=JT[k]; s=S[k]; a,b,_=s['swaps'][0]; near=s['confuse'][0][0]
-    return f'''<div class="jt" id="{k}"><div class="jt-h"><div class="drape">{jart(k,'q'+k)}</div><div><h3>{n}</h3><p class="jt-a">{al}</p><p class="jt-t">{tag}</p><p>{desc}</p></div></div>
-        <div class="lab">ベースカラー</div><div class="pal sm">{''.join(map(jtile,s['neutrals']))}</div>
-        <div class="lab">似合う色</div><div class="pal sm">{''.join(map(jtile,s['colors']))}</div>
-        <div class="lab">リップ</div><div class="pal sm">{''.join(map(jtile,s['lips']))}</div>
-        <dl><dt>髪色</dt><dd>{hair}</dd><dt>アクセサリー</dt><dd>{metal}</dd><dt>替えると楽になる色</dt><dd>{J.T(a.split('#')[0])}の代わりに{J.T(b.split('#')[0])}</dd><dt>迷いやすいタイプ</dt><dd><a href="#{near}">{jl(near)}</a></dd></dl></div>'''
-body=f'''    <main class="wrap" id="quiz">
-    <section style="text-align:center;padding:26px 0 30px;max-width:640px;margin:0 auto"><h1 class="serif" style="font-weight:700;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.3;letter-spacing:-.01em;margin:0 0 14px">12タイプ パーソナルカラー診断</h1><p style="color:var(--ink-soft);margin:0">肌、瞳、髪と、いつもの服についての17問です。3分ほどで終わります。無料で、登録はいりません。答えはこの端末の中だけで計算します。</p></section>
-    <div class="q-panel" id="q-start"><h2>始める前に</h2><p style="color:var(--ink-soft);margin:0 0 22px">できればメイクを落とし、明るい窓辺で鏡を見ながら答えてください。染めた髪は後ろでまとめます。迷った質問は「どちらとも言えない」を選んでください。</p><button class="s-btn" id="q-go">診断を始める</button></div>
-    <div class="q-panel" id="q-ask" hidden><div class="q-bar"><i id="q-b"></i></div><div class="q-n"><span id="q-c"></span><button id="q-back">戻る</button></div><h2 id="q-t" aria-live="polite"></h2><div class="q-a" id="q-a"></div></div>
-    <div class="q-panel q-res" id="q-res" hidden><div class="drape" id="r-d"></div><h2 id="r-n"></h2><p id="r-t" style="font-weight:600;color:var(--ink)"></p><p id="r-i"></p><p id="r-x"></p><div class="row"><a class="s-btn" id="r-go" href="#types">似合う色を見る</a><button class="s-btn line" id="r-again">もう一度診断する</button></div></div>
-    <section class="s-sec s-two"><div><h2>結果の決め方</h2><p>5問で黄みの色と青みの色のどちらがなじむか、6問で明るさ、6問で鮮やかさを調べます。3つの点数を12タイプの地図に置き、いちばん近いタイプを結果にします。</p></div><div><h2>どのくらい当たる？</h2><p>顔を見ているわけではないので、答え方で結果が変わります。結果の色と苦手な色の服を1枚ずつ用意し、窓辺で顔に当てて確かめてください。サロンとの違いは<a href="/ja/guide/draping-vs-online-quiz.html">こちらの記事</a>で説明しています。</p></div></section>
-    <section class="s-sec" id="types"><h2>12タイプの似合う色</h2><p>色をタップするとカラーコードをコピーできます。画面と布では色が少し違うので、目安として使ってください。</p><nav class="jt-nav">{''.join(f'<div><strong>{f}</strong>'+''.join(f'<a href="#{k}">{jl(k).replace(f,"")}</a>' for k in ks)+'</div>' for f,_,_,ks in J.FAM)}</nav></section>
-    {''.join(f'<section class="s-sec"><h2>{f}</h2><p>{FT[f]}<br><a href="/ja/guide/{g}-guide.html">{f}のガイドを読む</a></p>{"".join(map(jtype,ks))}</section>' for f,_,g,ks in J.FAM)}
-    <p class="s-note" style="padding:0 0 40px">パーソナルカラーはおしゃれの参考にするための方法で、科学的な検査ではありません。タイプの呼び名や分け方は、診断する人やサロンによって違います。</p>
-    </main>
-    {COPY.replace('"Copied"','"コピーしました"')}
-    <script type="application/json" id="season-data">{json.dumps({k:{'name':jl(k),'tag':JT[k][2],'intro':JT[k][3]} for k in ORDER},ensure_ascii=False).replace('</','<\\/')}</script>
-    <script src="/ja/precision/quiz.js"></script>'''
-g=rd('ja/guide/spring-warm-guide.html'); jh=g[:g.index('    <div class="wrap crumb">')]; jf=g[g.index('    <footer class="wrap">'):]
-t,d='12タイプ パーソナルカラー診断（無料）｜似合う色の色見本つき','17問に答えるだけの無料パーソナルカラー診断です。イエベ春、ブルベ夏、イエベ秋、ブルベ冬をさらに分けた12タイプから近いものがわかり、似合う色、リップ、髪色も見られます。'
-u=B+'/ja/precision/'; ot=_r.search(r'<title>(.*?)</title>',jh).group(1); hd=jh[jh.index('    <link rel="preconnect"'):].replace('href="guide.css"','href="/ja/guide/guide.css"').replace('</head>','    <link rel="stylesheet" href="/en/seasons/season.css">\n    <style>'+'''.jt{padding:34px 0 10px;border-top:1px solid var(--border);scroll-margin-top:12px;} .jt-h{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;margin:0 0 22px;} .jt .drape{aspect-ratio:10/8;} .jt h3{font-size:1.45rem;font-weight:700;margin:0 0 2px;} .jt p{margin:0 0 8px;} .jt .jt-a{font-size:.86rem;color:var(--ink-faint);} .jt .jt-t{font-weight:600;color:var(--ink);} .pal.sm{margin:0 0 18px;} .pal.sm button{min-height:74px;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;} .jt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:6px 0 24px;font-size:.95rem;} .jt dt{font-weight:600;} .jt dd{margin:0;color:var(--ink-soft);} .jt-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:8px 0 0;} .jt-nav strong{display:block;margin:0 0 6px;} .jt-nav a{display:block;padding:7px 0;color:var(--ink-soft);} @media(max-width:820px){.jt-h{grid-template-columns:1fr;gap:16px;} .jt .drape{aspect-ratio:10/6;} .jt-nav{grid-template-columns:1fr 1fr;} .pal.sm button{min-height:66px;font-size:.76rem;padding:9px 7px;}}'''+'</style>\n</head>',1)
-wr('ja/precision/index.html',jh[:jh.index('    <meta charset')]+f'''    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{t}</title>
-    <meta name="description" content="{d}">
-    <link rel="canonical" href="{u}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{t}">
-    <meta property="og:description" content="{d}">
-    <meta property="og:url" content="{u}">
-    <meta property="og:image" content="{B}/images/og-image.png">
-    <meta property="og:locale" content="ja_JP">
-    <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"12タイプ パーソナルカラー診断","url":u,"applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},ensure_ascii=False)}</script>
-    {ICON}
-'''+hd+'    <div class="wrap crumb"><a href="/ja/">ホーム</a> / 12タイプ診断</div>\n'+body+'\n'+jf)
-js=open(H+'/quiz.js',encoding='utf-8').read()
-i,j=js.index('const Q = ['),js.index('const MAP'); js=js[:i]+'const Q = '+json.dumps(J.QUIZ,ensure_ascii=False,indent=1)+';\n'+js[j:]
-for a,b in ((js[:js.index('// 12-season quiz')],''),('// Same questions and map as the Korean version, plus an "in between" answer that scores nothing.','// Japanese version. Same axes, order and map as /en/precision/quiz.js.'),('`Question ${i + 1} of ${Q.length}`','`${i + 1} / ${Q.length}問目`'),("'Somewhere in between'","'どちらとも言えない'"),(" $('r-d').innerHTML = s.art;"," $('r-d').innerHTML = document.querySelector('#' + k + ' .drape').innerHTML;")): assert js.count(a)==1 or not b,a; js=js.replace(a,b,1)
-i,j=js.index("    $('r-go').href"),js.index("    ev('quiz_complete'"); js=js[:i]+"    $('r-go').href = '#' + k; $('r-go').textContent = s.name + 'の似合う色を見る'; $('r-x').innerHTML = `2番目に近いのは<a href=\"#${n}\">${D[n].name}</a>です。しっくりこないときは、両方の色を見比べてみてください。`;\n"+js[j:]
-wr('ja/precision/quiz.js',js)
+quiz_page('ja',J,dict(lang='Japanese',locale='ja_JP',cur='JPY',home='ホーム',crumb='12タイプ診断',h1='12タイプ パーソナルカラー診断',
+ title='12タイプ パーソナルカラー診断（無料）｜似合う色の色見本つき',desc='17問に答えるだけの無料パーソナルカラー診断です。イエベ春、ブルベ夏、イエベ秋、ブルベ冬をさらに分けた12タイプから近いものがわかり、似合う色、リップ、髪色も見られます。',
+ lead='肌、瞳、髪と、いつもの服についての17問です。3分ほどで終わります。無料で、登録はいりません。答えはこの端末の中だけで計算します。',
+ before=('始める前に','できればメイクを落とし、明るい窓辺で鏡を見ながら答えてください。染めた髪は後ろでまとめます。迷った質問は「どちらとも言えない」を選んでください。'),start='診断を始める',back='戻る',see='似合う色を見る',again='もう一度診断する',
+ how=('結果の決め方','5問で黄みの色と青みの色のどちらがなじむか、6問で明るさ、6問で鮮やかさを調べます。3つの点数を12タイプの地図に置き、いちばん近いタイプを結果にします。'),
+ trust=('どのくらい当たる？','顔を見ているわけではないので、答え方で結果が変わります。結果の色と苦手な色の服を1枚ずつ用意し、窓辺で顔に当てて確かめてください。サロンとの違いは<a href="/ja/guide/draping-vs-online-quiz.html">こちらの記事</a>で説明しています。'),
+ types=('12タイプの似合う色','色をタップするとカラーコードをコピーできます。画面と布では色が少し違うので、目安として使ってください。'),guide='{}のガイドを読む',
+ fam={'イエベ春':'暖かくて澄んだ色のグループです。3タイプは、淡さと鮮やかさが違います。','ブルベ夏':'涼しげでやわらかい色のグループです。淡い色からスモーキーな色まであります。','イエベ秋':'暖かくて深みのある色のグループです。くすんだ色から、とても濃い色まであります。','ブルベ冬':'冷たくてはっきりした色のグループです。濃い色、氷のような淡い色、鮮やかな色があります。'},
+ note='パーソナルカラーはおしゃれの参考にするための方法で、科学的な検査ではありません。タイプの呼び名や分け方は、診断する人やサロンによって違います。',copied='コピーしました',rail='{}の色の服がかかったラック',
+ labels=('ベースカラー','似合う色','リップ','髪色','アクセサリー','替えると楽になる色','迷いやすいタイプ'),swap='{}の代わりに{}',count='${i + 1} / ${Q.length}問目',mid='どちらとも言えない',
+ go="s.name + 'の似合う色を見る'",second='2番目に近いのは<a href="#${n}">${D[n].name}</a>です。しっくりこないときは、両方の色を見比べてみてください。'))
 # ---- home page
 T0='パーソナルカラー診断テスト｜自分に似合う色を見つけよう'; TJ='パーソナルカラー診断（無料）｜イエベ・ブルベと12タイプをチェック'
 D0='4つの簡単な質問と写真のカラーチェックで、スプリング・サマー・オータム・ウィンターのどれに当てはまるか無料で診断。あなたに似合うカラーパレットとスタイリングガイドもご紹介します。'
@@ -105,7 +68,3 @@ for f in _g.glob(P+'/ja/**/*.html',recursive=True):
         s,k=_r.subn(r'<div class="cta-card">\s*<h3>.*?</h3>\s*<p>.*?</p>\s*<a href="/ja/#quiz-container" class="btn">.*?</a>','<div class="cta-card">\n        <h3>自分のタイプを調べる</h3>\n        <p>17問の無料診断で、12タイプのどれに近いかと、似合う色の見本を見られます。3分ほどで終わります。</p>\n        <a href="/ja/precision/" class="btn">12タイプ診断を始める</a>',s,flags=_r.S); assert k==1,q; c+=1
     s=s.replace('</head>','    <style>body,button,.serif,.logo,h1,h2,h3,.s-hero h1,.s-sec h2,.s-sec h3,.q-panel h2,.btn,.btn-primary,#question-text,h3.panel-title{font-family:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;} h1,h2,h3,summary,.btn,.btn-primary,.s-btn{word-break:auto-phrase;text-wrap:balance;} p,li,dd,td{line-break:strict;text-wrap:pretty;} .lede,.panel-sub,#result-description,#quiz>section:first-child p{text-wrap:balance;}</style>\n</head>',1); wr(q,s)
 print('Japanese pages with the 12-type link',n,'calls to action',c); assert c==14,c
-# ---- the 12-type quiz exists in three languages
-for l in ('en','ko','ja'):
-    q=f'{l}/precision/index.html'; s=rd(q); assert 'hreflang' not in s
-    s,k=_r.subn(r'<link rel="canonical"[^>]*>',lambda m:m.group(0)+''.join(f'\n    <link rel="alternate" hreflang="{h}" href="{B}/{x}/precision/">' for h,x in (('ko','ko'),('en','en'),('ja','ja'),('x-default','en'))),s); assert k==1; wr(q,s)

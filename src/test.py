@@ -35,10 +35,10 @@ for f,h in HL.items():
     for k,u in h.items():
         g=u+'index.html' if u.endswith('/') else u
         if HL.get(g)!=h: F('hreflang not mutual',f,k,u)
-    if h and len(h)!=(4 if '/precision/' in f else 8): F('hreflang count',f,len(h))
+    if h and len(h)!=(5 if '/precision/' in f else 8): F('hreflang count',f,len(h))
 print('pages with language links',sum(map(bool,HL.values())))
 for f in files:
-    if f.startswith(('/en/guide/','/ko/guide/','/ja/guide/','/ja/precision/')) and f.endswith('.html'):
+    if f.startswith(('/en/guide/','/ko/guide/','/ja/guide/','/ja/precision/','/zh/precision/')) and f.endswith('.html'):
         t=re.sub(r'<(script|style|svg).*?</\1>','',open(P+f,encoding='utf-8').read(),flags=re.S); t=t[t.index('<body'):]
         if '\u2014' in t or '\u2015' in t or '&mdash;' in t: F('em dash',f)
 if any(f.endswith('.sh') for f in files): F('shell scripts still public')
@@ -46,7 +46,7 @@ L=re.findall(r'<loc>https://[^/]+([^<]+)',open(P+'/sitemap.xml').read()); [F('si
 ch=[f for f in sorted(files) if os.path.exists(R+f) and open(P+f,'rb').read()!=open(R+f,'rb').read()]; same=sum(os.path.exists(R+f) for f in files)-len(ch); print('unchanged from live',same,'changed',len(ch),'new',sum(not os.path.exists(R+f) for f in files))
 gone=[f for f in subprocess.run(['git','-C',R,'ls-files'],capture_output=True,text=True).stdout.split() if '/'+f not in files]; print('left out:',len(gone),{os.path.splitext(g)[1] for g in gone})
 # quiz: every season can be reached; answers of a typical member land on that season
-for lang in ('en','ja'):
+for lang in ('en','ja','zh'):
  js=open(P+f'/{lang}/precision/quiz.js').read()+'''
 const cnt={};let n=0;for(let w=-5;w<=5;w++)for(let v=-6;v<=6;v++)for(let c=-6;c<=6;c++){const need={w,v,c},a=[],left={w:5,v:6,c:6};const o={w,v,c};for(const [k] of Q){const s=Math.sign(o[k]);a.push(s);o[k]-=s}const r=classify(a);cnt[r[0]]=(cnt[r[0]]||0)+1;n++;if(r.length!==12||r[0]===r[1])throw 1}
 console.log(n,Object.keys(cnt).length,JSON.stringify(cnt));console.log(Q.length,['w','v','c'].map(k=>Q.filter(q=>q[0]===k).length).join());'''
