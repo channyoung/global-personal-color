@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="naver-site-verification" content="a123448fbb7668e2f9cef20a6eb6c0c0091c662a" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7132160140100058"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정밀 퍼스널 컬러 진단 (12타입) | Find Your Personal Color</title>
+    <meta name="description" content="17가지 질문으로 웜쿨, 명도, 채도까지 3차원으로 분석하는 정밀 퍼스널 컬러 진단. 봄/여름/가을/겨울을 각각 3타입씩, 총 12타입으로 세분화합니다.">
+    <link rel="canonical" href="https://findyourpersonalcolor.com/ko/precision/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="정밀 퍼스널 컬러 진단 (12타입)">
+    <meta property="og:description" content="17가지 질문으로 명도·채도까지 분석하는 정밀 진단. 12타입으로 세분화된 결과를 확인하세요.">
+    <meta property="og:url" content="https://findyourpersonalcolor.com/ko/precision/">
+    <meta property="og:image" content="https://findyourpersonalcolor.com/images/og-image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --canvas:#F3EFE6; --card:#FBF9F4; --ink:#2B2420; --ink-soft:#6E6156; --ink-faint:#9A9082;
+            --brand:#6B3F4D; --brand-soft:#EADFE1;
+            --border:rgba(43,36,32,0.12); --border-strong:rgba(43,36,32,0.22);
+        }
+        *{box-sizing:border-box;}
+        body{margin:0;background:var(--canvas);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+        .serif{font-family:'Fraunces',serif;}
+        .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+        a{color:inherit;}
+        .hidden{display:none !important;}
+
+        header{padding:26px 0 0;}
+        .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+        .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;}
+        .back-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;}
+        .back-link:hover{color:var(--brand);}
+
+        .crumb{font-size:0.8rem;color:var(--ink-faint);margin:28px 0 0;}
+        .crumb a{text-decoration:none;color:var(--ink-faint);}
+        .crumb a:hover{color:var(--brand);}
+
+        .intro{padding:20px 0 40px;text-align:center;max-width:640px;margin:0 auto;}
+        .intro .tag{display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-bottom:18px;}
+        .intro h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.1rem;margin:0 0 14px;letter-spacing:-0.01em;}
+        .intro p{color:var(--ink-soft);font-size:0.98rem;}
+
+        .card-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;max-width:640px;margin:0 auto 60px;}
+        h3.panel-title{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;margin:0 0 8px;text-align:center;}
+        p.panel-sub{text-align:center;color:var(--ink-soft);font-size:0.92rem;margin:0 0 22px;}
+
+        .btn{display:block;width:100%;padding:15px;background:var(--ink);color:var(--canvas);border:none;border-radius:10px;font-size:0.96rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;text-align:center;margin-top:14px;}
+        .btn:hover{background:var(--brand);transform:translateY(-1px);}
+        .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--border-strong);}
+        .btn-secondary:hover{background:var(--border);color:var(--ink);}
+
+        .progress-container{background:var(--border);border-radius:10px;height:6px;width:100%;margin-bottom:10px;overflow:hidden;}
+        #p-progress{background:var(--brand);height:100%;width:0%;transition:width .3s ease;}
+        .progress-label{text-align:right;font-size:0.75rem;color:var(--ink-faint);margin-bottom:14px;}
+        #p-question-text{font-family:'Fraunces',serif;font-weight:500;font-size:1.1rem;text-align:center;margin:0 0 4px;}
+        #p-answer-buttons{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+        #p-answer-buttons .btn{background:var(--canvas);color:var(--ink);text-align:left;padding:15px 18px;border:1px solid var(--border);margin-top:0;font-weight:500;}
+        #p-answer-buttons .btn:hover{border-color:var(--brand);background:var(--brand-soft);transform:none;}
+
+        .badge{display:inline-block;padding:6px 16px;background:var(--ink);color:var(--canvas);border-radius:20px;font-weight:600;font-size:1.05rem;margin-bottom:6px;font-family:'Fraunces',serif;}
+        #p-result-sub{text-align:center;color:var(--ink-faint);font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:16px;}
+        #p-palette{display:flex;gap:14px;margin:18px 0;justify-content:center;}
+        #p-result-desc{text-align:center;color:var(--ink-soft);font-size:0.94rem;}
+        #p-result-tag{text-align:center;}
+        .match-guide-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0;}
+        .match-guide-links a{font-size:0.82rem;font-weight:600;color:var(--ink);background:var(--canvas);border:1px solid var(--border);padding:9px 14px;border-radius:20px;text-decoration:none;transition:all .15s ease;}
+        .match-guide-links a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
+
+        .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto 28px;padding:0 24px;}
+        .type-grid .t{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;font-size:0.78rem;color:var(--ink-soft);font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;}
+        .type-grid .t:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
+        .type-grid .t.active{background:var(--ink);color:var(--canvas);border-color:var(--ink);}
+        @media (max-width:700px){.type-grid{grid-template-columns:repeat(2,1fr);}}
+
+        footer{padding:40px 0 56px;text-align:center;}
+        footer a{color:var(--ink-soft);text-decoration:none;font-size:0.85rem;}
+        footer a:hover{color:var(--brand);}
+        @media (max-width:700px){.intro{padding-left:24px;padding-right:24px;}}
+    </style>
+    <!-- Google tag (gtag.js) with Consent Mode v2 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRBJH5C8SZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MRBJH5C8SZ');
+    </script>
+</head>
+<body>
+    <header class="wrap">
+        <div class="nav">
+            <a href="/ko/" class="logo">Find Your Personal Color</a>
+            <a href="/ko/" class="back-link">&larr; 홈으로</a>
+        </div>
+    </header>
+
+    <div class="wrap crumb"><a href="/ko/">홈</a> / 정밀 진단</div>
+
+    <section class="intro">
+        <span class="tag">PRECISION DIAGNOSIS · 무료</span>
+        <h1 class="serif">정밀 퍼스널 컬러 진단<br>— 12타입</h1>
+        <p>기본 4타입 진단이 웜/쿨만 본다면, 이 정밀 진단은 <strong>명도(밝기)</strong>와 <strong>채도(선명함)</strong>까지 더해 3차원으로 분석해요. 17개 질문, 약 3분 소요. 결제 없이 완전 무료로 이용하실 수 있어요.</p>
+    </section>
+
+    <section class="wrap" id="p-quiz-container">
+        <div class="card-panel">
+            <div id="p-start-view">
+                <h3 class="panel-title">🎨 정밀 진단 시작하기</h3>
+                <p class="panel-sub">17개 질문에 답하면 봄/여름/가을/겨울 각 3타입씩, 총 12타입 중 나의 타입을 알려드려요.</p>
+                <button id="p-start-btn" class="btn">정밀 진단 시작하기 (무료)</button>
+            </div>
+
+            <div id="p-question-view" class="hidden">
+                <div class="progress-container"><div id="p-progress"></div></div>
+                <div class="progress-label" id="p-progress-label">1 / 17</div>
+                <h3 id="p-question-text">Question Loading...</h3>
+                <div id="p-answer-buttons"></div>
+            </div>
+
+            <div id="p-result-view" class="hidden">
+                <h3 class="panel-title">🎉 당신의 정밀 진단 결과</h3>
+                <div id="p-result-tag"></div>
+                <div id="p-result-sub"></div>
+                <p id="p-result-desc"></p>
+                <div id="p-palette"></div>
+                <div class="match-guide-links">
+                    <a href="/ko/guide/hair-color-guide.html">💇 헤어컬러 가이드</a>
+                    <a href="/ko/guide/lipstick-color-guide.html">💄 립컬러 가이드</a>
+                    <a href="/ko/guide/clothing-color-guide.html">👗 의상컬러 가이드</a>
+                    <a href="/ko/draping/">🎨 컬러 드레이핑 체험</a>
+                </div>
+                <button id="p-restart-btn" class="btn btn-secondary">다시 진단하기</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap" style="text-align:center;margin-bottom:8px;">
+        <h2 class="serif" style="font-size:1.3rem;">12가지 타입 한눈에 보기</h2>
+        <p style="color:var(--ink-soft);font-size:0.85rem;margin:6px 0 0;">타입을 눌러보면 팔레트와 설명을 확인할 수 있어요</p>
+    </section>
+    <div class="type-grid" id="p-type-grid">
+        <button type="button" class="t" data-type="lightSpring">라이트 스프링</button><button type="button" class="t" data-type="trueSpring">트루 스프링</button><button type="button" class="t" data-type="brightSpring">브라이트 스프링</button><button type="button" class="t" data-type="lightSummer">라이트 서머</button>
+        <button type="button" class="t" data-type="trueSummer">트루 서머</button><button type="button" class="t" data-type="softSummer">소프트 서머</button><button type="button" class="t" data-type="softAutumn">소프트 오텀</button><button type="button" class="t" data-type="trueAutumn">트루 오텀</button>
+        <button type="button" class="t" data-type="deepAutumn">딥 오텀</button><button type="button" class="t" data-type="deepWinter">딥 윈터</button><button type="button" class="t" data-type="trueWinter">트루 윈터</button><button type="button" class="t" data-type="brightWinter">브라이트 윈터</button>
+    </div>
+
+    <section class="wrap" style="max-width:640px;margin:0 auto 60px;">
+        <div class="card-panel" id="p-type-detail" style="display:none;">
+            <div id="p-type-detail-tag" style="text-align:center;"></div>
+            <div id="p-type-detail-sub" style="text-align:center;color:var(--ink-faint);font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:16px;"></div>
+            <p id="p-type-detail-desc" style="text-align:center;color:var(--ink-soft);font-size:0.94rem;"></p>
+            <div id="p-type-detail-palette" style="display:flex;gap:14px;margin:18px 0;justify-content:center;"></div>
+        </div>
+    </section>
+
+    <footer class="wrap">
+        <a href="/ko/">← 기본 진단으로 돌아가기</a>
+    </footer>
+
+    <script src="precision.js"></script>
+    <div id="consent-banner" class="consent-banner">
+        <div class="consent-banner-inner">
+            <p>이 사이트는 더 나은 경험을 위해 쿠키를 사용합니다. <a href="/ko/privacy.html">자세히 보기</a></p>
+            <div class="consent-banner-btns">
+                <button id="consent-reject" class="consent-btn consent-btn-secondary">거부</button>
+                <button id="consent-accept" class="consent-btn consent-btn-primary">동의</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        .consent-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--card,#FBF9F4);border-top:1px solid var(--border,rgba(43,36,32,0.12));padding:16px 20px;display:none;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+        .consent-banner.show{display:block;}
+        .consent-banner-inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+        .consent-banner p{margin:0;font-size:0.85rem;color:var(--ink-soft,#6E6156);flex:1;min-width:220px;}
+        .consent-banner a{color:var(--brand,#6B3F4D);text-decoration:underline;}
+        .consent-banner-btns{display:flex;gap:10px;flex-shrink:0;}
+        .consent-btn{padding:9px 18px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;}
+        .consent-btn-primary{background:var(--ink,#2B2420);color:var(--canvas,#F3EFE6);}
+        .consent-btn-secondary{background:transparent;color:var(--ink-soft,#6E6156);border:1px solid var(--border-strong,rgba(43,36,32,0.22));}
+    </style>
+    <script>
+    (function(){
+        var KEY = 'cookie_consent';
+        var saved = localStorage.getItem(KEY);
+        function updateConsent(granted){
+            gtag('consent', 'update', {
+                'ad_storage': granted ? 'granted' : 'denied',
+                'ad_user_data': granted ? 'granted' : 'denied',
+                'ad_personalization': granted ? 'granted' : 'denied',
+                'analytics_storage': granted ? 'granted' : 'denied'
+            });
+        }
+        if (saved === 'granted') { updateConsent(true); }
+        else if (saved === 'denied') { updateConsent(false); }
+        else {
+            var b = document.getElementById('consent-banner');
+            if (b) b.classList.add('show');
+        }
+        var acceptBtn = document.getElementById('consent-accept');
+        var rejectBtn = document.getElementById('consent-reject');
+        if (acceptBtn) acceptBtn.addEventListener('click', function(){
+            localStorage.setItem(KEY, 'granted');
+            updateConsent(true);
+            document.getElementById('consent-banner').classList.remove('show');
+        });
+        if (rejectBtn) rejectBtn.addEventListener('click', function(){
+            localStorage.setItem(KEY, 'denied');
+            updateConsent(false);
+            document.getElementById('consent-banner').classList.remove('show');
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="naver-site-verification" content="a123448fbb7668e2f9cef20a6eb6c0c0091c662a" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7132160140100058"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가상 컬러 드레이핑 (무료 체험) | Find Your Personal Color</title>
+    <meta name="description" content="실제 퍼스널 컬러 컨설팅에서 하는 컬러 드레이핑을 온라인에서 체험해보세요. 내 사진 옆에 다양한 컬러를 직접 대보고 비교할 수 있습니다. 완전 무료.">
+    <link rel="canonical" href="https://findyourpersonalcolor.com/ko/draping/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="가상 컬러 드레이핑 — 내 사진에 컬러 대보기">
+    <meta property="og:description" content="실제 컬러 컨설팅에서 하는 드레이핑을 온라인에서 무료로 체험해보세요.">
+    <meta property="og:url" content="https://findyourpersonalcolor.com/ko/draping/">
+    <meta property="og:image" content="https://findyourpersonalcolor.com/images/og-image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --canvas:#F3EFE6; --card:#FBF9F4; --ink:#2B2420; --ink-soft:#6E6156; --ink-faint:#9A9082;
+            --brand:#6B3F4D; --brand-soft:#EADFE1;
+            --border:rgba(43,36,32,0.12); --border-strong:rgba(43,36,32,0.22);
+        }
+        *{box-sizing:border-box;}
+        body{margin:0;background:var(--canvas);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+        .serif{font-family:'Fraunces',serif;}
+        .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+        a{color:inherit;}
+        .hidden{display:none !important;}
+
+        header{padding:26px 0 0;}
+        .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+        .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;}
+        .back-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;}
+        .back-link:hover{color:var(--brand);}
+
+        .crumb{font-size:0.8rem;color:var(--ink-faint);margin:28px 0 0;}
+        .crumb a{text-decoration:none;color:var(--ink-faint);}
+        .crumb a:hover{color:var(--brand);}
+
+        .intro{padding:20px 0 34px;text-align:center;max-width:640px;margin:0 auto;}
+        .intro .tag{display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-bottom:18px;}
+        .intro h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.1rem;margin:0 0 14px;letter-spacing:-0.01em;}
+        .intro p{color:var(--ink-soft);font-size:0.98rem;}
+
+        .step-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:720px;margin:0 auto 24px;}
+        .step-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+        .step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--canvas);font-size:0.8rem;font-weight:700;flex-shrink:0;}
+        .step-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem;margin:0;}
+        .step-sub{color:var(--ink-soft);font-size:0.9rem;margin:0 0 20px 36px;}
+
+        .btn{display:block;width:100%;padding:15px;background:var(--ink);color:var(--canvas);border:none;border-radius:10px;font-size:0.96rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;text-align:center;margin-top:12px;text-decoration:none;}
+        .btn:hover{background:var(--brand);transform:translateY(-1px);}
+        .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--border-strong);}
+        .btn-secondary:hover{background:var(--border);color:var(--ink);}
+        .btn-sm{width:auto;display:inline-block;padding:10px 18px;font-size:0.85rem;margin-top:0;}
+        .action-btn{margin-bottom:10px;}
+
+        .camera-wrapper{position:relative;width:100%;overflow:hidden;border-radius:12px;margin-top:14px;background:#000;}
+        #d-webcam{width:100%;height:auto;display:block;transform:scaleX(-1);}
+        .face-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60%;height:70%;border:2px dashed rgba(255,255,255,0.6);border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,0.4);pointer-events:none;}
+        #d-camera-loading{text-align:center;padding:18px 0;font-weight:600;color:var(--brand);}
+
+        /* 보정(calibration) 단계 */
+        #d-calib-stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;touch-action:none;margin-top:14px;}
+        #d-calib-img{width:100%;display:block;user-select:none;-webkit-user-drag:none;}
+        #d-calib-circle{position:absolute;border:2.5px dashed #fff;border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,0.38);cursor:move;touch-action:none;}
+        #d-calib-handle{position:absolute;right:-9px;bottom:-9px;width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid var(--brand);cursor:nwse-resize;touch-action:none;}
+        .calib-help{text-align:center;font-size:0.82rem;color:var(--ink-soft);margin-top:12px;}
+        .calib-btn-row{display:flex;gap:10px;margin-top:14px;}
+        .calib-btn-row .btn{margin-top:0;}
+
+        /* 드레이핑 단계 */
+        #d-drape-stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;margin-top:14px;}
+        #d-drape-canvas{width:100%;display:block;}
+        .drape-mode-row{display:flex;gap:8px;margin:14px 0 4px;}
+        .mode-btn{flex:1;padding:10px;border-radius:9px;border:1px solid var(--border-strong);background:transparent;color:var(--ink);font-family:'Inter',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all .15s ease;}
+        .mode-btn.active{background:var(--ink);color:var(--canvas);border-color:var(--ink);}
+
+        .slot-label{font-size:0.78rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;margin:18px 0 8px;text-align:center;}
+        .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+        .type-grid .t{background:var(--canvas);border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;font-size:0.74rem;color:var(--ink-soft);font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s ease;}
+        .type-grid .t:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
+        .type-grid .t.active{background:var(--ink);color:var(--canvas);border-color:var(--ink);}
+        .type-grid .t.active-b{background:var(--brand);color:var(--canvas);border-color:var(--brand);}
+
+        .swatch-row{display:flex;gap:12px;justify-content:center;margin:16px 0 6px;}
+        .swatch{width:42px;height:42px;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.15);border:2.5px solid transparent;transition:transform .15s ease;}
+        .swatch:hover{transform:scale(1.08);}
+        .swatch.active{border-color:var(--ink);}
+        .swatch.active-b{border-color:var(--brand);}
+
+        .drape-commentary{background:var(--canvas);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:0.88rem;color:var(--ink-soft);text-align:center;min-height:20px;}
+        .drape-commentary strong{color:var(--ink);}
+
+        .btn-row-2{display:flex;gap:10px;margin-top:16px;}
+        .btn-row-2 .btn{margin-top:0;}
+
+        footer{padding:40px 0 56px;text-align:center;}
+        footer a{color:var(--ink-soft);text-decoration:none;font-size:0.85rem;}
+        footer a:hover{color:var(--brand);}
+        @media (max-width:700px){.intro{padding-left:24px;padding-right:24px;}}
+    </style>
+    <!-- Google tag (gtag.js) with Consent Mode v2 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRBJH5C8SZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MRBJH5C8SZ');
+    </script>
+</head>
+<body>
+    <header class="wrap">
+        <div class="nav">
+            <a href="/ko/" class="logo">Find Your Personal Color</a>
+            <a href="/ko/" class="back-link">&larr; 홈으로</a>
+        </div>
+    </header>
+
+    <div class="wrap crumb"><a href="/ko/">홈</a> / 가상 컬러 드레이핑</div>
+
+    <section class="intro">
+        <span class="tag">VIRTUAL DRAPING · 무료</span>
+        <h1 class="serif">가상 컬러 드레이핑</h1>
+        <p>실제 컬러 컨설팅 매장에서 얼굴 옆에 천을 대보는 것처럼, 내 사진 옆에 다양한 컬러를 직접 대보고 비교해보세요. 결제 없이 완전 무료로 체험할 수 있어요.</p>
+    </section>
+
+    <!-- Step 1: 사진 준비 -->
+    <div class="step-panel" id="d-step1">
+        <div class="step-head"><span class="step-num">1</span><h2>사진 준비하기</h2></div>
+        <p class="step-sub">정면을 바라본, 조명이 밝은 사진일수록 더 정확하게 체험할 수 있어요.</p>
+
+        <button id="d-init-cam-btn" class="btn action-btn">실시간 카메라로 촬영하기</button>
+        <button id="d-trigger-file-btn" class="btn btn-secondary action-btn">📁 기존 사진 업로드하기</button>
+        <input type="file" id="d-image-file-input" accept="image/*" style="display:none !important;">
+
+        <div id="d-camera-zone" class="hidden">
+            <div class="camera-wrapper">
+                <video id="d-webcam" autoplay playsinline muted></video>
+                <div class="face-overlay"></div>
+            </div>
+            <button id="d-capture-btn" class="btn">📸 이 사진으로 진행하기</button>
+        </div>
+
+        <div id="d-camera-loading" class="hidden">⏳ 사진을 준비하고 있어요...</div>
+        <canvas id="d-source-canvas" class="hidden"></canvas>
+    </div>
+
+    <!-- Step 2: 얼굴 위치 맞추기 -->
+    <div class="step-panel hidden" id="d-step2">
+        <div class="step-head"><span class="step-num">2</span><h2>얼굴 위치 맞추기</h2></div>
+        <p class="step-sub">원을 드래그해서 옮기고, 오른쪽 아래 점을 끌어서 크기를 조절해 얼굴에 맞춰주세요.</p>
+
+        <div id="d-calib-stage">
+            <img id="d-calib-img" alt="촬영한 사진" draggable="false">
+            <div id="d-calib-circle">
+                <div id="d-calib-handle"></div>
+            </div>
+        </div>
+        <p class="calib-help">이 원이 얼굴을 감싸도록 맞춰주시면, 그 아래로 컬러 천이 자연스럽게 배치돼요.</p>
+        <div class="calib-btn-row">
+            <button id="d-calib-retake-btn" class="btn btn-secondary">다시 촬영</button>
+            <button id="d-calib-confirm-btn" class="btn">위치 확정하고 시작하기</button>
+        </div>
+    </div>
+
+    <!-- Step 3: 드레이핑 체험 -->
+    <div class="step-panel hidden" id="d-step3" style="max-width:760px;">
+        <div class="step-head"><span class="step-num">3</span><h2>컬러 드레이핑 체험</h2></div>
+        <p class="step-sub">타입을 먼저 고르고, 그 안에서 구체적인 컬러를 눌러 대보세요.</p>
+
+        <div id="d-drape-stage">
+            <canvas id="d-drape-canvas"></canvas>
+        </div>
+
+        <div class="drape-mode-row">
+            <button type="button" class="mode-btn active" id="d-mode-single">한 가지 컬러 보기</button>
+            <button type="button" class="mode-btn" id="d-mode-compare">두 컬러 비교하기</button>
+        </div>
+        <div class="drape-mode-row">
+            <button type="button" class="mode-btn" id="d-mode-immersive">🌈 몰입 모드 (배경 전체 물들이기)</button>
+        </div>
+
+        <div class="slot-label" id="d-slot-a-label">타입 고르기</div>
+        <div class="type-grid" id="d-type-grid-a">
+            <button type="button" class="t" data-type="lightSpring">라이트 스프링</button><button type="button" class="t" data-type="trueSpring">트루 스프링</button><button type="button" class="t" data-type="brightSpring">브라이트 스프링</button><button type="button" class="t" data-type="lightSummer">라이트 서머</button>
+            <button type="button" class="t" data-type="trueSummer">트루 서머</button><button type="button" class="t" data-type="softSummer">소프트 서머</button><button type="button" class="t" data-type="softAutumn">소프트 오텀</button><button type="button" class="t" data-type="trueAutumn">트루 오텀</button>
+            <button type="button" class="t" data-type="deepAutumn">딥 오텀</button><button type="button" class="t" data-type="deepWinter">딥 윈터</button><button type="button" class="t" data-type="trueWinter">트루 윈터</button><button type="button" class="t" data-type="brightWinter">브라이트 윈터</button>
+        </div>
+        <div class="swatch-row" id="d-swatch-row-a"></div>
+
+        <div id="d-slot-b-zone" class="hidden">
+            <div class="slot-label" id="d-slot-b-label">비교할 타입 고르기</div>
+            <div class="type-grid" id="d-type-grid-b">
+                <button type="button" class="t" data-type="lightSpring">라이트 스프링</button><button type="button" class="t" data-type="trueSpring">트루 스프링</button><button type="button" class="t" data-type="brightSpring">브라이트 스프링</button><button type="button" class="t" data-type="lightSummer">라이트 서머</button>
+                <button type="button" class="t" data-type="trueSummer">트루 서머</button><button type="button" class="t" data-type="softSummer">소프트 서머</button><button type="button" class="t" data-type="softAutumn">소프트 오텀</button><button type="button" class="t" data-type="trueAutumn">트루 오텀</button>
+                <button type="button" class="t" data-type="deepAutumn">딥 오텀</button><button type="button" class="t" data-type="deepWinter">딥 윈터</button><button type="button" class="t" data-type="trueWinter">트루 윈터</button><button type="button" class="t" data-type="brightWinter">브라이트 윈터</button>
+            </div>
+            <div class="swatch-row" id="d-swatch-row-b"></div>
+        </div>
+
+        <div class="drape-commentary" id="d-commentary">위에서 타입을 골라 컬러를 눌러보세요.</div>
+
+        <div class="btn-row-2">
+            <button id="d-redo-btn" class="btn btn-secondary">얼굴 위치 다시 맞추기</button>
+            <button id="d-download-btn" class="btn">📥 결과 저장하기</button>
+        </div>
+    </div>
+
+    <section class="wrap" style="max-width:640px;margin:36px auto 20px;text-align:center;">
+        <h2 class="serif" style="font-size:1.2rem;">더 정확한 진단이 필요하다면?</h2>
+        <p style="color:var(--ink-soft);font-size:0.9rem;margin-top:6px;">드레이핑으로 대략 감을 잡으셨다면, 17개 질문으로 12타입까지 세분화하는 정밀 진단도 무료로 받아보세요.</p>
+        <a href="/ko/precision/" class="btn" style="max-width:320px;margin:14px auto 0;">🔬 정밀 진단 받아보기 (무료)</a>
+    </section>
+
+    <footer class="wrap">
+        <a href="/ko/">← 기본 진단으로 돌아가기</a>
+    </footer>
+
+    <script src="draping.js"></script>
+    <div id="consent-banner" class="consent-banner">
+        <div class="consent-banner-inner">
+            <p>이 사이트는 더 나은 경험을 위해 쿠키를 사용합니다. <a href="/ko/privacy.html">자세히 보기</a></p>
+            <div class="consent-banner-btns">
+                <button id="consent-reject" class="consent-btn consent-btn-secondary">거부</button>
+                <button id="consent-accept" class="consent-btn consent-btn-primary">동의</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        .consent-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--card,#FBF9F4);border-top:1px solid var(--border,rgba(43,36,32,0.12));padding:16px 20px;display:none;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+        .consent-banner.show{display:block;}
+        .consent-banner-inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+        .consent-banner p{margin:0;font-size:0.85rem;color:var(--ink-soft,#6E6156);flex:1;min-width:220px;}
+        .consent-banner a{color:var(--brand,#6B3F4D);text-decoration:underline;}
+        .consent-banner-btns{display:flex;gap:10px;flex-shrink:0;}
+        .consent-btn{padding:9px 18px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;}
+        .consent-btn-primary{background:var(--ink,#2B2420);color:var(--canvas,#F3EFE6);}
+        .consent-btn-secondary{background:transparent;color:var(--ink-soft,#6E6156);border:1px solid var(--border-strong,rgba(43,36,32,0.22));}
+    </style>
+    <script>
+    (function(){
+        var KEY = 'cookie_consent';
+        var saved = localStorage.getItem(KEY);
+        function updateConsent(granted){
+            gtag('consent', 'update', {
+                'ad_storage': granted ? 'granted' : 'denied',
+                'ad_user_data': granted ? 'granted' : 'denied',
+                'ad_personalization': granted ? 'granted' : 'denied',
+                'analytics_storage': granted ? 'granted' : 'denied'
+            });
+        }
+        if (saved === 'granted') { updateConsent(true); }
+        else if (saved === 'denied') { updateConsent(false); }
+        else {
+            var b = document.getElementById('consent-banner');
+            if (b) b.classList.add('show');
+        }
+        var acceptBtn = document.getElementById('consent-accept');
+        var rejectBtn = document.getElementById('consent-reject');
+        if (acceptBtn) acceptBtn.addEventListener('click', function(){
+            localStorage.setItem(KEY, 'granted');
+            updateConsent(true);
+            document.getElementById('consent-banner').classList.remove('show');
+        });
+        if (rejectBtn) rejectBtn.addEventListener('click', function(){
+            localStorage.setItem(KEY, 'denied');
+            updateConsent(false);
+            document.getElementById('consent-banner').classList.remove('show');
+        });
+    })();
+    </script>
+</body>
+</html>
