@@ -1,39 +1,39 @@
 const questions = [
     {
-        question: "1. Which looks better on you, gold or silver accessories?",
+        question: "1. Which looks better next to your face, gold or silver?",
         answers: [
-            { text: "Gold items make my skin look bright and warm.", score: { warm: 2, cool: 0 } },
-            { text: "Silver items look sophisticated and clear.", score: { warm: 0, cool: 2 } }
+            { text: "Gold. My skin looks warm and even.", score: { warm: 2, cool: 0 } },
+            { text: "Silver. My skin looks clear and even.", score: { warm: 0, cool: 2 } }
         ]
     },
     {
-        question: "2. How does your skin react to prolonged sun exposure?",
+        question: "2. What happens to your skin after a long time in the sun?",
         answers: [
-            { text: "It tans easily and turns darker.", score: { warm: 1, cool: 0 } },
-            { text: "It gets red or sunburned easily.", score: { warm: 0, cool: 1 } }
+            { text: "It tans easily.", score: { warm: 1, cool: 0 } },
+            { text: "It turns red or burns first.", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "3. What kind of first impression vibe do you usually get?",
+        question: "3. Which words do people use for your look?",
         answers: [
-            { text: "Calm, soft, warm, or friendly image.", score: { warm: 1, cool: 0 } },
-            { text: "Clear, clean, sophisticated, or chic image.", score: { warm: 0, cool: 1 } }
+            { text: "Soft, warm or friendly.", score: { warm: 1, cool: 0 } },
+            { text: "Sharp, clean or polished.", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "4. What is your natural hair or eye color closer to?",
+        question: "4. Which is closer to your natural hair and eye color?",
         answers: [
-            { text: "Soft brown or light warm brown tone.", score: { warm: 1, cool: 0 } },
-            { text: "Sharp black or very dark charcoal tone.", score: { warm: 0, cool: 1 } }
+            { text: "Golden, light or warm brown.", score: { warm: 1, cool: 0 } },
+            { text: "Black or very dark, cool brown.", score: { warm: 0, cool: 1 } }
         ]
     }
 ];
 
 const results = {
-    spring: { title: "Spring Warm", desc: "You possess a vibrant and warm energy! Peach, coral, and honey camel are your absolute best colors.", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
-    summer: { title: "Summer Cool", desc: "You have a clear, refreshing, and elegant aura! Lavender and sky blue suit you perfectly.", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
-    autumn: { title: "Autumn Warm", desc: "You project a deep, rich, and luxurious atmosphere! Earthy natural colors like khaki and deep burgundy maximize your charm.", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
-    winter: { title: "Winter Cool", desc: "You carry a modern, sharp, and charismatic vibe! Pure black, crisp white, and vivid tones like deep navy make your features striking.", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
+    spring: { title: "Spring", desc: "Warm, light and clear colors are a good place to start. Try peach, coral and light camel near your face.", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
+    summer: { title: "Summer", desc: "Cool, soft colors are a good place to start. Try lavender, rose and powder blue near your face.", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
+    autumn: { title: "Autumn", desc: "Warm, earthy colors are a good place to start. Try olive, rust and chocolate brown near your face.", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
+    winter: { title: "Winter", desc: "Cool, strong colors are a good place to start. Try pure white, navy and royal blue near your face.", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
 };
 
 let currentQuestionIndex = 0;
@@ -123,8 +123,11 @@ function showResult(forcedTone = null) {
     const resultData = results[finalTone];
     document.getElementById('result-tags').innerHTML = `<span class="badge">${resultData.title}</span>`;
 
-    document.getElementById('best-color-title').innerText = "Best Color Palette for You";
-    document.getElementById('match-guide-title').innerText = "Styling & Matching Guide";
+    document.getElementById('best-color-title').innerText = "A few colors to try first";
+    document.getElementById('match-guide-title').innerText = "Where to go next";
+    const L = {spring: ['spring-warm', ['light-spring','true-spring','bright-spring']], summer: ['summer-cool', ['light-summer','true-summer','soft-summer']], autumn: ['autumn-warm', ['soft-autumn','true-autumn','deep-autumn']], winter: ['winter-cool', ['deep-winter','true-winter','bright-winter']]}[finalTone];
+    const T = finalTone[0].toUpperCase() + finalTone.slice(1), cap = x => x.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    document.getElementById('next-links').innerHTML = `<a href="/en/precision/"><strong>Find out which ${T} you are</strong></a><br>Or look at the palettes: ` + L[1].map(k => `<a href="/en/seasons/${k}.html">${cap(k)}</a>`).join(', ') + `<br><a href="/en/guide/${L[0]}-guide.html">Read the ${T} guide</a>`;
     document.getElementById('result-description').innerText = resultData.desc;
 
     const paletteZone = document.getElementById('color-palette-display');
