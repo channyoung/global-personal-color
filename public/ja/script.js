@@ -1,39 +1,39 @@
 const questions = [
     {
-        question: "1. ゴールドとシルバーのアクセサリー、どちらがより肌を引き立てますか？",
+        question: "1. 顔の近くに着けて、肌がきれいに見えるのはどちらですか？",
         answers: [
-            { text: "ゴールドを着けると肌が明るく健康的に見える。", score: { warm: 2, cool: 0 } },
-            { text: "シルバーを着けると肌が澄んで見える。", score: { warm: 0, cool: 2 } }
+            { text: "ゴールド。肌が健康的に見える", score: { warm: 2, cool: 0 } },
+            { text: "シルバー。肌が澄んで見える", score: { warm: 0, cool: 2 } }
         ]
     },
     {
-        question: "2. 長時間紫外線に当たったとき、肌はどのように反応しますか？",
+        question: "2. 日ざしの強いところに長くいると、肌はどうなりますか？",
         answers: [
-            { text: "赤くなるより先に、こんがり日焼けして色黒になる。", score: { warm: 1, cool: 0 } },
-            { text: "すぐに赤くなったり、日焼けで肌が痛くなりやすい。", score: { warm: 0, cool: 1 } }
+            { text: "小麦色に焼けやすい", score: { warm: 1, cool: 0 } },
+            { text: "焼けるより先に赤くなりやすい", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "3. 周囲からよく言われる第一印象の雰囲気は？",
+        question: "3. まわりの人からよく言われる印象は？",
         answers: [
-            { text: "穏やかで柔らかく、温かみのあるイメージ。", score: { warm: 1, cool: 0 } },
-            { text: "はっきりとして清潔感のある、シックなイメージ。", score: { warm: 0, cool: 1 } }
+            { text: "やわらかい、親しみやすい", score: { warm: 1, cool: 0 } },
+            { text: "きりっとしている、クール", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "4. 生まれつきの髪や瞳の色はどちらに近いですか？",
+        question: "4. 地毛と瞳の色はどちらに近いですか？",
         answers: [
-            { text: "柔らかいブラウンや明るい茶色系。", score: { warm: 1, cool: 0 } },
-            { text: "はっきりとしたブラックや、とても暗い黒褐色系。", score: { warm: 0, cool: 1 } }
+            { text: "明るめの茶色、暖かみのある茶色", score: { warm: 1, cool: 0 } },
+            { text: "黒、赤みのない暗いこげ茶", score: { warm: 0, cool: 1 } }
         ]
     }
 ];
 
 const results = {
-    spring: { title: "Spring Warm", desc: "あなたは生き生きとした温かいエネルギーを持つスプリングウォームです！ピーチ、コーラル、ハニーキャメルカラーが最もよく似合います。", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
-    summer: { title: "Summer Cool", desc: "あなたは澄んでいて爽やかで、上品なオーラを持つサマークールです！ラベンダーとスカイブルーがぴったりです。", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
-    autumn: { title: "Autumn Warm", desc: "あなたは深みがあり豊かで、上質な雰囲気を漂わせるオータムウォームです！カーキやバーガンディ系の色が魅力を最大限に引き出します。", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
-    winter: { title: "Winter Cool", desc: "あなたはモダンで鮮明、カリスマ性のある雰囲気を持つウィンタークールです！ピュアブラック、ホワイト、ネイビーが顔立ちを引き立てます。", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
+    spring: { title: "イエベ春", desc: "暖かくて明るい、澄んだ色から試してみてください。顔の近くには、ピーチ、コーラル、明るいキャメルが向いています。", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
+    summer: { title: "ブルベ夏", desc: "涼しげでやわらかい色から試してみてください。顔の近くには、ラベンダー、ローズ、パウダーブルーが向いています。", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
+    autumn: { title: "イエベ秋", desc: "暖かくて深みのある色から試してみてください。顔の近くには、オリーブ、テラコッタ、チョコレートブラウンが向いています。", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
+    winter: { title: "ブルベ冬", desc: "冷たくてはっきりした色から試してみてください。顔の近くには、真っ白、ネイビー、ロイヤルブルーが向いています。", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
 };
 
 let currentQuestionIndex = 0;
@@ -123,8 +123,10 @@ function showResult(forcedTone = null) {
     const resultData = results[finalTone];
     document.getElementById('result-tags').innerHTML = `<span class="badge">${resultData.title}</span>`;
 
-    document.getElementById('best-color-title').innerText = "あなたに最適なカラーパレット";
-    document.getElementById('match-guide-title').innerText = "おすすめスタイリング＆マッチングガイド";
+    document.getElementById('best-color-title').innerText = "まず試したい色";
+    document.getElementById('match-guide-title').innerText = "次に見るページ";
+    const L = {"spring": ["イエベ春", "spring-warm", [["light-spring", "イエベ春ライト"], ["true-spring", "イエベ春トゥルー"], ["bright-spring", "イエベ春ブライト"]]], "summer": ["ブルベ夏", "summer-cool", [["light-summer", "ブルベ夏ライト"], ["true-summer", "ブルベ夏トゥルー"], ["soft-summer", "ブルベ夏ソフト"]]], "autumn": ["イエベ秋", "autumn-warm", [["soft-autumn", "イエベ秋ソフト"], ["true-autumn", "イエベ秋トゥルー"], ["deep-autumn", "イエベ秋ディープ"]]], "winter": ["ブルベ冬", "winter-cool", [["deep-winter", "ブルベ冬ディープ"], ["true-winter", "ブルベ冬トゥルー"], ["bright-winter", "ブルベ冬ブライト"]]]}[finalTone];
+    document.getElementById('next-links').innerHTML = `<a href="/ja/precision/"><strong>${L[0]}の3タイプのどれかを調べる（12タイプ診断）</strong></a><br>色見本を見る：` + L[2].map(x => `<a href="/ja/precision/#${x[0]}">${x[1]}</a>`).join('、') + `<br><a href="/ja/guide/${L[1]}-guide.html">${L[0]}のガイドを読む</a>`;
     document.getElementById('result-description').innerText = resultData.desc;
 
     const paletteZone = document.getElementById('color-palette-display');

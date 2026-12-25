@@ -18,6 +18,8 @@
 /ja/ /ja/index.html 200
 /ja/guide /ja/guide/ 301
 /ja/guide/ /ja/guide/index.html 200
+/ja/precision /ja/precision/ 301
+/ja/precision/ /ja/precision/index.html 200
 /ko /ko/ 301
 /ko/ /ko/index.html 200
 /ko/draping /ko/draping/ 301
