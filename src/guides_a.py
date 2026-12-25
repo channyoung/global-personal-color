@@ -1,9 +1,9 @@
 # English guides, part 1: basics. {slug: (title, description, body)}. Helpers (row, table, strip) come from guides.py.
 def basics(table, chips, strip, trio):
     G = {}
-    G['what-is-personal-color'] = ("What Is Personal Color? A Beginner's Guide",
-"What personal color means, how the four and twelve season systems work, what undertone is, and how to find your own season without paying first.",
-'''<p class="lead">Personal color is a way of sorting clothes, makeup and hair colors by how well they sit next to your own skin, eyes and hair. In English it is often called seasonal color analysis. People use it mainly to choose what goes near the face.</p>
+    G['what-is-personal-color'] = ("What Is Seasonal Color Analysis? A Beginner's Guide",
+"What color analysis means, how the four and twelve season systems work, what undertone is, and how to find your own season without paying first.",
+'''<p class="lead">Color analysis is a way of sorting clothes, makeup and hair colors by how well they sit next to your own skin, eyes and hair. In Korea and Japan it is called personal color, and that is the name we use for this site. People use it mainly to choose what goes near the face.</p>
 <h2>Why one color looks different on two people</h2>
 <p>We never see a color alone. Put a gray square on a red background and it looks slightly green. Put the same gray on green and it looks slightly red. Your face is surrounded by color too, from your collar to your hair, and the eye compares all of it at once.</p>
 <p>Fabric also reflects light. A bright orange scarf throws a little orange onto the chin. On some faces that looks healthy, and on others it brings out redness or yellow patches that were hardly visible before.</p>
@@ -90,7 +90,7 @@ def basics(table, chips, strip, trio):
 <h2>Using both</h2>
 <p>Take the quiz first and write down the top two seasons. Bring three tops you wear all the time to the appointment and ask where each one falls. If the quiz and the consultant disagree, go with the one you can see in the mirror.</p>''')
 
-    G['how-accurate-is-ai-diagnosis'] = ("How Accurate Is AI Personal Color Analysis?",
+    G['how-accurate-is-ai-diagnosis'] = ("How Accurate Is AI Color Analysis?",
 "What photo-based color tools measure, why the same face gets different results, and a simple test to see whether you can trust a tool.",
 '''<p class="lead">A photo tool can only judge the photo. If the light in the picture is wrong, the season will be wrong too, however clever the software is.</p>
 <h2>What these tools measure</h2>

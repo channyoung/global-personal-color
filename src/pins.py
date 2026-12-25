@@ -65,10 +65,11 @@ def swaps(k):
 # ---- versus: the same five garments in both palettes
 PAIR={('soft-autumn','soft-summer'):[('Sage','Eucalyptus'),('Dusty Peach','Shell Pink'),('Camel','Rose Taupe'),('Faded Teal','Smoky Teal'),('Cocoa','Soft Charcoal')],
  ('deep-autumn','deep-winter'):[('Oxblood','Burgundy'),('Forest','Pine'),('Warm Ivory','Clean White'),('Deep Teal','Petrol'),('Espresso','True Black')],
- ('light-spring','light-summer'):[('Peach','Shell Pink'),('Mint','Seafoam'),('Light Sand','Dove'),('Aqua','Pale Aqua'),('Soft Navy','Dusty Navy')]}
+ ('light-spring','light-summer'):[('Peach','Shell Pink'),('Mint','Seafoam'),('Light Sand','Dove'),('Aqua','Pale Aqua'),('Soft Navy','Dusty Navy')],
+ ('bright-spring','bright-winter'):[('Hot Coral','Hot Pink'),('Kelly Green','Emerald'),('Bright Ivory','Pure White'),('Azure','Electric Blue'),('Bright Navy','True Black')]}
 VG=[knit,tee,shirt,trousers,coat]
 def versus(a,b):
-    A,B=S[a],S[b]; col=lambda s,n: next(hx(c) for c in s['neutrals']+s['colors']+s['accents'] if nm(c)==n); o=''; W={'soft-autumn':('#F3E9DA','#E3E6EA'),'deep-autumn':('#F1E3CC','#DDE3EC'),'light-spring':('#FFF3DC','#E6EDF7')}[a]
+    A,B=S[a],S[b]; col=lambda s,n: next(hx(c) for c in s['neutrals']+s['colors']+s['accents'] if nm(c)==n); o=''; W={'soft-autumn':('#F3E9DA','#E3E6EA'),'deep-autumn':('#F1E3CC','#DDE3EC'),'light-spring':('#FFF3DC','#E6EDF7'),'bright-spring':('#FFE9BF','#D9E6F7')}[a]
     o+=f'<rect width="500" height="1500" fill="{W[0]}"/><rect x="500" width="500" height="1500" fill="{W[1]}"/>'; fg='#1C1A19'
     for x,s in ((34,A),(534,B)):
         p=s['name'].split(' '); o+=tx(x,112,104,p[0],fg,700,-3)+tx(x,206,104 if len(p[1])<7 else 104,p[1],fg,700,-3)

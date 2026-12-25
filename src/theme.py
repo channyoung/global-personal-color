@@ -19,7 +19,7 @@ for f in glob.glob(DST+'/**/*',recursive=True):
         for t in re.finditer(r'<div\b|</div>',s[i:]):
             d+=1 if t.group(0)!='</div>' else -1
             if d==0: e=i+t.end(); break
-        s=s[:i]+HERO+s[e:]; s=s.replace('</style>','.rail-art{width:100%;height:auto;display:block;}h2,h3{letter-spacing:-.01em;}@media(max-width:480px){.tabs .tab{padding:15px 3px;letter-spacing:0;font-size:.74rem;}}</style>',1); n+=1
+        s=s[:i]+HERO+s[e:]; s=s.replace('</style>','.rail-art{width:100%;height:auto;display:block;}h2,h3{letter-spacing:-.01em;}h2.serif{font-weight:700;}@media(max-width:480px){.tabs .tab{padding:15px 3px;letter-spacing:0;font-size:.74rem;}}</style>',1); n+=1
     if s!=o: open(f,'w',encoding='utf-8').write(s)
 print('home pages with rail',n); assert n==7
 # share image, 1200 x 630

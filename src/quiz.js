@@ -1,3 +1,4 @@
+const VS = {'soft-autumn': 'soft-summer', 'deep-autumn': 'deep-winter', 'light-spring': 'light-summer', 'bright-spring': 'bright-winter'};
 // 12-season quiz. Three scores (warm/cool, light/deep, bright/soft) are placed on the season map and the nearest season wins.
 // Same questions and map as the Korean version, plus an "in between" answer that scores nothing.
 const Q = [
@@ -35,7 +36,7 @@ if (typeof document !== 'undefined') {
   };
   const done = () => {
     const [k, n] = classify(ans), s = D[k]; show('q-res'); $('r-n').textContent = s.name; $('r-t').textContent = s.tag; $('r-i').textContent = s.intro; $('r-d').innerHTML = s.art;
-    $('r-go').href = '/en/seasons/' + k + '.html'; $('r-go').textContent = `See your ${s.name} palette`; $('r-x').innerHTML = `Your second-closest season is <a href="/en/seasons/${n}.html">${D[n].name}</a>. If the first palette feels almost right, compare the two.`;
+    $('r-go').href = '/en/seasons/' + k + '.html'; $('r-go').textContent = `See your ${s.name} palette`; $('r-x').innerHTML = `Your second-closest season is <a href="/en/seasons/${n}.html">${D[n].name}</a>. If the first palette feels almost right, ${VS[k] === n || VS[n] === k ? `<a href="/en/seasons/${VS[k] === n ? k + '-vs-' + n : n + '-vs-' + k}.html">compare the two side by side</a>` : 'compare the two'}.`;
     ev('quiz_complete', {season: k}); $('quiz').scrollIntoView({block: 'start'});
   };
   const start = () => { i = 0; ans = []; show('q-ask'); ask(); ev('quiz_start'); };

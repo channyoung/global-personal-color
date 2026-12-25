@@ -14,7 +14,7 @@ TREND={'light-spring':[('light-spring','Warm White'),('light-spring','Clear Turq
  'bright-winter':[('bright-winter','Pure White'),('bright-winter','Emerald'),('bright-winter','Icy Aqua'),('bright-winter','Electric Blue')]}
 def styling(table, chips, strip, trio):
     G = {}
-    G['spring-warm-guide'] = ("The Spring Warm Guide: Colors, Makeup and Clothes",
+    G['spring-warm-guide'] = ("Spring Color Season: Palette, Makeup and Clothes",
 "Warm, light and clear: how to recognize Spring coloring, which colors, metals and makeup suit it, and how the three Spring palettes differ.",
 '''<p class="lead">Spring is the warm, light and clear group. Its colors look like fresh fruit and new leaves: coral, peach, marigold, grass green and turquoise. If a warm color looks muddy or heavy on you, it probably belongs to Autumn.</p>
 <h2>Signs of Spring coloring</h2>
@@ -40,7 +40,7 @@ def styling(table, chips, strip, trio):
 <h2>Colors to be careful with</h2>
 <p>Black, burgundy, cool gray and dusty mauve are the usual ones. You do not have to give them up. Wear them below the waist, or as shoes and bags, and keep a Spring color at the neckline.</p>''')
 
-    G['summer-cool-guide'] = ("The Summer Cool Guide: Colors, Makeup and Clothes",
+    G['summer-cool-guide'] = ("Summer Color Season: Palette, Makeup and Clothes",
 "Cool, light to medium and soft: how to recognize Summer coloring, which colors, metals and makeup suit it, and how the three Summer palettes differ.",
 '''<p class="lead">Summer is the cool and gentle group. Think of hydrangeas, sea mist and faded denim. The colors lean blue or pink and never shout, which is why black and orange, two of the loudest options in any shop, are both hard work for Summers.</p>
 <h2>Signs of Summer coloring</h2>
@@ -61,9 +61,9 @@ def styling(table, chips, strip, trio):
 <h2>Colors to be careful with</h2>
 <p>Mustard, bright orange, golden brown and camel are the difficult ones, along with solid black near the face. If you own a camel coat you love, wear a scarf in soft blue or rose between the coat and your chin.</p>''')
 
-    G['autumn-warm-guide'] = ("The Autumn Warm Guide: Colors, Makeup and Clothes",
+    G['autumn-warm-guide'] = ("Autumn Color Season: Palette, Makeup and Clothes",
 "Warm, medium to deep and earthy: how to recognize Autumn coloring, which colors, metals and makeup suit it, and how the three Autumn palettes differ.",
-'''<p class="lead">Autumn is the warm and earthy group. Rust, olive, mustard, teal and chocolate all belong here. The colors have brown or gold in them, and that is the main difference from Spring, which is just as warm but much clearer.</p>
+'''<p class="lead">Autumn, also called Fall, is the warm and earthy group. Rust, olive, mustard, teal and chocolate all belong here. The colors have brown or gold in them, and that is the main difference from Spring, which is just as warm but much clearer.</p>
 <h2>Signs of Autumn coloring</h2>
 <p>Hair shows gold, copper or red, or it is a deep brown with a warm glint in the sun. Eyes are brown, hazel, olive, amber or a muted green, often with flecks. The skin has a golden, peach or bronze cast at any depth. Many Autumns find that rust or olive gets them more compliments than anything they own in pink.</p>
 <h2>A core Autumn palette</h2>
@@ -82,7 +82,7 @@ def styling(table, chips, strip, trio):
 <h2>Colors to be careful with</h2>
 <p>Pure black, cool gray, icy pastels and fuchsia. Deep Autumns can wear a soft, brownish black. The others usually look better in dark chocolate or deep olive.</p>''')
 
-    G['winter-cool-guide'] = ("The Winter Cool Guide: Colors, Makeup and Clothes",
+    G['winter-cool-guide'] = ("Winter Color Season: Palette, Makeup and Clothes",
 "Cool, strong and high in contrast: how to recognize Winter coloring, which colors, metals and makeup suit it, and how the three Winter palettes differ.",
 '''<p class="lead">Winter is the cool group with the strongest colors. It is the only one where pure black and pure white both work next to the face. Emerald, royal blue, blue-red and icy pastels fill in the rest.</p>
 <h2>Signs of Winter coloring</h2>
@@ -128,7 +128,7 @@ def styling(table, chips, strip, trio):
 <h2>When you already own the wrong shade</h2>
 <p>Dab a warmer or cooler lipstick on top and blot. A little brown calms a red that is too bright, and a touch of berry cools one that is too orange. You can also use the wrong shade as a thin stain under a balm. A tube that cannot be rescued is still useful, because it tells you which direction to avoid next time.</p>''')
 
-    G['hair-color-guide'] = ("Best Hair Colors for Every Personal Color Season",
+    G['hair-color-guide'] = ("Best Hair Colors for Every Color Season",
 "Hair colors that suit each of the 12 seasons, how to read the letters and numbers on the box, and what to do before you dye.",
 '''<p class="lead">Hair is the largest block of color next to your face, and you cannot take it off at night. It is worth ten minutes of comparing before you dye it.</p>
 <h2>Directions for each season</h2>
