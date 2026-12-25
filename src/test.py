@@ -27,6 +27,20 @@ for f in sorted(files):
     if 'consent-banner' not in s: F('no consent',f)
     if re.search(r'\{\}|\bNone\b(?! of)|undefined|\{S\[',re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)): F('stray code',f)
     if len(re.findall(r'<h1',s))!=1 and '/en/' in f: F('h1 count',f,len(re.findall(r'<h1',s)))
+HL={}
+for f in files:
+    if f.endswith('.html') and 'google6' not in f:
+        t=open(P+f,encoding='utf-8').read(); HL[f]=dict(re.findall(r'hreflang="([^"]+)" href="https://findyourpersonalcolor.com([^"]+)"',t))
+for f,h in HL.items():
+    for k,u in h.items():
+        g=u+'index.html' if u.endswith('/') else u
+        if HL.get(g)!=h: F('hreflang not mutual',f,k,u)
+    if h and len(h)!=8: F('hreflang count',f,len(h))
+print('pages with language links',sum(map(bool,HL.values())))
+for f in files:
+    if f.startswith('/en/guide/') and f.endswith('.html'):
+        t=re.sub(r'<(script|style|svg).*?</\1>','',open(P+f,encoding='utf-8').read(),flags=re.S); t=t[t.index('<body'):]
+        if '\u2014' in t or '&mdash;' in t: F('em dash',f)
 if any(f.endswith('.sh') for f in files): F('shell scripts still public')
 L=re.findall(r'<loc>https://[^/]+([^<]+)',open(P+'/sitemap.xml').read()); [F('sitemap',l) for l in L if not ex(l)]; print('sitemap',len(L),'unique',len(set(L)))
 ch=[f for f in sorted(files) if os.path.exists(R+f) and open(P+f,'rb').read()!=open(R+f,'rb').read()]; same=sum(os.path.exists(R+f) for f in files)-len(ch); print('unchanged from live',same,'changed',len(ch),'new',sum(not os.path.exists(R+f) for f in files))
