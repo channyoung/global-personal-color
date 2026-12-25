@@ -4,7 +4,7 @@ State on 2026-12-26: live on Cloudflare from the `cloudflare` branch (Workers pr
 
 - Build: `python3 src/pins.py` (images, needs playwright and the Familjen Grotesk font from npm), then `python3 src/build.py`, then `python3 src/test.py`. `build.py` starts from the files in `main`, adds the new English pages and fixes, and writes the Cloudflare project.
 - Cloudflare: Workers project `findyourpersonalcolor`, production branch `cloudflare`, build command `test -f wrangler.jsonc`, deploy command `npx wrangler deploy`, preview builds off. The Worker runs for `/` only and sends visitors to their language. All other addresses are plain files.
-- DNS on 2026-12-26 (nameservers at Porkbun): A 216.198.79.1; TXT google-site-verification and TXT pinterest-site-verification (keep both); MX fwd1/fwd2.porkbun.com and SPF (replace with Cloudflare Email Routing for contact@); a wildcard CNAME to Porkbun parking (drop it). www is broken today: add a redirect to the main address.
+- DNS now: A 216.198.79.1 (Vercel fallback, proxied); www CNAME to the main address; TXT google-site-verification and TXT pinterest-site-verification (keep both); MX route1-3.mx.cloudflare.net for contact@. Removed: Porkbun parking wildcard, Porkbun MX and SPF, old _acme-challenge records.
 - Turn off: Real User Measurements, managed robots.txt changes.
-- Pinterest plan: `src/plan.py`, 21 pins, one a day.
+- Pinterest: 21 pins scheduled from 2026-12-30 to 2027-01-19, daily at 10:00 KST, board "12 Season Color Palettes", marked as made with AI. Text, links and dates are in `src/plan.py`.
 - `src/theme.py` applies the whole-site look at the end of the build (live since 2026-12-26). To go back to the old look, remove its line in `build2.py`.
