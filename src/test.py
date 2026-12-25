@@ -38,7 +38,7 @@ for f,h in HL.items():
     if h and len(h)!=8: F('hreflang count',f,len(h))
 print('pages with language links',sum(map(bool,HL.values())))
 for f in files:
-    if f.startswith('/en/guide/') and f.endswith('.html'):
+    if f.startswith(('/en/guide/','/ko/guide/')) and f.endswith('.html'):
         t=re.sub(r'<(script|style|svg).*?</\1>','',open(P+f,encoding='utf-8').read(),flags=re.S); t=t[t.index('<body'):]
         if '\u2014' in t or '&mdash;' in t: F('em dash',f)
 if any(f.endswith('.sh') for f in files): F('shell scripts still public')

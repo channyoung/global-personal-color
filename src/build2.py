@@ -65,6 +65,11 @@ sub('en/guide/index.html','<div class="wrap article-grid">\n','''<div class="wra
             </a>
 ''')
 import guides; guides.run(P,rd,wr,art,TODAY)
+import guides_ko; guides_ko.run(P,rd,wr,art,TODAY)
+# ---- other languages: no celebrities sorted into seasons, only the colors
+LABEL={'ko':'네 계절 한눈에 보기','ja':'4つの季節','es':'Las 4 estaciones','zh':'四个季节','de':'Die vier Jahreszeiten','pt':'As 4 estações'}
+for l,t in LABEL.items():
+    q=f'{l}/index.html'; s=rd(q); s,n=re.subn(r'(<div class="srow">.*?<strong>[^<]*</strong><span>)[^<]*? (?:&middot;|·) ([^<]+</span>)',lambda m:m.group(1)+m.group(2),s); assert n==4,(l,n); assert s.count('4 Seasons at a glance')==1; wr(q,s.replace('4 Seasons at a glance',t))
 # ---- reading times: the old labels said 4 to 7 minutes for articles that take about two
 FMT={'en':('{} min read',220,0),'ko':('읽는 시간 {}분',500,1),'ja':('読了時間 {}分',500,1),'es':('{} min de lectura',220,0),'zh':('阅读时间 {}分钟',400,1),'de':('Lesezeit {} Min.',220,0),'pt':('{} min de leitura',220,0)}; times=0
 for l,(f,rate,cjk) in FMT.items():
@@ -90,7 +95,7 @@ for q in ('ko/precision/index.html','ko/draping/index.html'): h=rd(q); i=h.index
 # ---- files for search engines and ads
 new=['/en/seasons/','/en/precision/']+[f'/en/seasons/{k}.html' for k in ORDER]; s=rd('sitemap.xml'); assert not any(B+u in s for u in new)
 add='\n  <!-- 12-season palettes and quiz (English) -->\n'+''.join(f'  <url>\n    <loc>{B}{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n' for u in new)
-for u in ['/en/','/en/guide/','/en/about.html','/en/contact.html','/en/terms.html']+[f'/{l}/privacy.html' for l in FMT]+[f'/{l}/{n}.html' for l in INFO for n in ('about','contact','terms')]+['/en/guide/'+os.path.basename(x) for x in glob.glob(P+'/en/guide/*.html') if not x.endswith('index.html')]:
+for u in ['/en/','/en/guide/','/en/about.html','/en/contact.html','/en/terms.html']+[f'/{l}/privacy.html' for l in FMT]+[f'/{l}/{n}.html' for l in INFO for n in ('about','contact','terms')]+[f'/{l}/guide/'+os.path.basename(x) for l in ('en','ko') for x in glob.glob(f'{P}/{l}/guide/*.html') if not x.endswith('index.html')]+[f'/{l}/' for l in LABEL]+['/ko/guide/']:
     s,c=re.subn(r'(<loc>%s</loc>\s*<lastmod>)[^<]+'%re.escape(B+u),r'\g<1>'+TODAY,s); assert c==1,u
 wr('sitemap.xml',s.replace('</urlset>',add+'\n</urlset>')); wr('ads.txt','google.com, pub-7132160140100058, DIRECT, f08c47fec0942fa0\n')
 # ---- pins used on the pages

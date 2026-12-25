@@ -9,3 +9,4 @@ State on 2026-12-26: live on Cloudflare from the `cloudflare` branch (Workers pr
 - Pinterest: 21 pins scheduled from 2026-12-30 to 2027-01-19, daily at 10:00 KST, board "12 Season Color Palettes", marked as made with AI. Text, links and dates are in `src/plan.py`.
 - `src/theme.py` applies the whole-site look at the end of the build (live since 2026-12-26). To go back to the old look, remove its line in `build2.py`.
 - English guides: `src/guides_a.py`, `src/guides_b.py` (text) and `src/guides.py` (installs them, builds the color tables). About, contact and terms for the other six languages: `src/info_text.py`. The Pantone and WGSN colors in the trends guide need an update every December.
+- Korean guides: `src/guides_ko_a.py`, `src/guides_ko_b.py` (text) and `src/guides_ko.py` (Korean color names, tables, installation). The guides in ja, es, zh, de and pt are still the old short versions.

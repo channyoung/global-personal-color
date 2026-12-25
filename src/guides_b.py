@@ -1,4 +1,17 @@
 # English guides, part 2: the four families, makeup, hair, events and trends.
+# trend color versions per season: soft white, teal, aqua, vivid blue (None: wear it as an accessory)
+TREND={'light-spring':[('light-spring','Warm White'),('light-spring','Clear Turquoise'),('light-spring','Aqua'),('light-spring','Light Periwinkle')],
+ 'true-spring':[('true-spring','Ivory'),('true-spring','Light Teal'),('true-spring','Bright Aqua'),('true-spring','Clear Navy')],
+ 'bright-spring':[('bright-spring','Bright Ivory'),('bright-spring','Emerald Pop'),('bright-spring','Turquoise'),('bright-spring','Azure')],
+ 'light-summer':[('light-summer','Milk'),('light-summer','Lagoon'),('light-summer','Pale Aqua'),('light-summer','Hydrangea')],
+ 'true-summer':[('true-summer','Soft White'),('true-summer','Blue Spruce'),('true-summer','Powder Blue'),('true-summer','Wedgwood')],
+ 'soft-summer':[('soft-summer','Pearl Gray'),('soft-summer','Smoky Teal'),('soft-summer','Sea Glass'),('soft-summer','Blue Slate')],
+ 'soft-autumn':[('soft-autumn','Oatmeal'),('soft-autumn','Old Teal'),('soft-autumn','Faded Teal'),None],
+ 'true-autumn':[('true-autumn','Cream'),('true-autumn','Teal Green'),('true-autumn','Warm Turquoise'),None],
+ 'deep-autumn':[('deep-autumn','Warm Ivory'),('deep-autumn','Deep Teal'),('deep-autumn','Peacock'),None],
+ 'deep-winter':[('deep-winter','Clean White'),('deep-winter','Petrol'),None,('deep-winter','Cobalt')],
+ 'true-winter':[('true-winter','Pure White'),('true-winter','Pine Green'),('true-winter','Ice Blue'),('true-winter','Royal Blue')],
+ 'bright-winter':[('bright-winter','Pure White'),('bright-winter','Emerald'),('bright-winter','Icy Aqua'),('bright-winter','Electric Blue')]}
 def styling(table, chips, strip, trio):
     G = {}
     G['spring-warm-guide'] = ("The Spring Warm Guide: Colors, Makeup and Clothes",
@@ -186,19 +199,7 @@ def styling(table, chips, strip, trio):
 </ul>
 <h2>Your version of each one</h2>
 <table class="cmp trend"><thead><tr><td></td><th scope="col">Soft white</th><th scope="col">Teal</th><th scope="col">Aqua</th><th scope="col">Vivid blue</th></tr></thead>
-'''+''.join('<tr><th scope="row">%s</th>%s</tr>'%(n,''.join('<td data-l="%s">%s</td>'%(l,chips([c]) if c else 'As an accessory') for l,c in zip(('Soft white','Teal','Aqua','Vivid blue'),cs))) for n,cs in (
- ('Light Spring',[('light-spring','Warm White'),('light-spring','Clear Turquoise'),('light-spring','Aqua'),('light-spring','Light Periwinkle')]),
- ('True Spring',[('true-spring','Ivory'),('true-spring','Light Teal'),('true-spring','Bright Aqua'),('true-spring','Clear Navy')]),
- ('Bright Spring',[('bright-spring','Bright Ivory'),('bright-spring','Emerald Pop'),('bright-spring','Turquoise'),('bright-spring','Azure')]),
- ('Light Summer',[('light-summer','Milk'),('light-summer','Lagoon'),('light-summer','Pale Aqua'),('light-summer','Hydrangea')]),
- ('True Summer',[('true-summer','Soft White'),('true-summer','Blue Spruce'),('true-summer','Powder Blue'),('true-summer','Wedgwood')]),
- ('Soft Summer',[('soft-summer','Pearl Gray'),('soft-summer','Smoky Teal'),('soft-summer','Sea Glass'),('soft-summer','Blue Slate')]),
- ('Soft Autumn',[('soft-autumn','Oatmeal'),('soft-autumn','Old Teal'),('soft-autumn','Faded Teal'),None]),
- ('True Autumn',[('true-autumn','Cream'),('true-autumn','Teal Green'),('true-autumn','Warm Turquoise'),None]),
- ('Deep Autumn',[('deep-autumn','Warm Ivory'),('deep-autumn','Deep Teal'),('deep-autumn','Peacock'),None]),
- ('Deep Winter',[('deep-winter','Clean White'),('deep-winter','Petrol'),None,('deep-winter','Cobalt')]),
- ('True Winter',[('true-winter','Pure White'),('true-winter','Pine Green'),('true-winter','Ice Blue'),('true-winter','Royal Blue')]),
- ('Bright Winter',[('bright-winter','Pure White'),('bright-winter','Emerald'),('bright-winter','Icy Aqua'),('bright-winter','Electric Blue')])))+'''</table>
+'''+''.join('<tr><th scope="row">%s</th>%s</tr>'%(n,''.join('<td data-l="%s">%s</td>'%(l,chips([c]) if c else 'As an accessory') for l,c in zip(('Soft white','Teal','Aqua','Vivid blue'),cs))) for n,cs in ([(k.replace('-',' ').title(),v) for k,v in TREND.items()]))+'''</table>
 <p>The Autumn palettes have no vivid blue, and Deep Winter has no pale aqua. If you want those trends anyway, wear them away from the face as shoes, a bag or a phone case.</p>
 <h2>Which trend is easiest for whom</h2>
 <p>Aqua Splash is close to colors that Light Spring and Light Summer already own. Luminous Blue is made for Bright and True Winter. Transformative Teal is the most flexible of the four, because teal contains both blue and green and can be pushed either way. Cloud Dancer looks simple but is the easiest to get wrong, since a white that is too cool or too creamy shows immediately next to the face.</p>
