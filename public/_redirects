@@ -36,3 +36,5 @@
 /zh/ /zh/index.html 200
 /zh/guide /zh/guide/ 301
 /zh/guide/ /zh/guide/index.html 200
+/zh/precision /zh/precision/ 301
+/zh/precision/ /zh/precision/index.html 200

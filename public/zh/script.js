@@ -1,39 +1,39 @@
 const questions = [
     {
-        question: "1. 金色和银色饰品，哪一种更衬你的肤色？",
+        question: "1. 戴在脸旁边，哪一种首饰让皮肤更好看？",
         answers: [
-            { text: "佩戴金色饰品时，肤色显得更加红润有光泽。", score: { warm: 2, cool: 0 } },
-            { text: "佩戴银色饰品时，肤色显得更加通透干净。", score: { warm: 0, cool: 2 } }
+            { text: "黄金，皮肤看起来健康均匀", score: { warm: 2, cool: 0 } },
+            { text: "银饰，皮肤看起来干净透亮", score: { warm: 0, cool: 2 } }
         ]
     },
     {
-        question: "2. 长时间日晒后，你的皮肤通常会有什么反应？",
+        question: "2. 在大太阳下待久了，皮肤会怎么样？",
         answers: [
-            { text: "不容易发红，但容易晒黑。", score: { warm: 1, cool: 0 } },
-            { text: "容易晒红，甚至晒伤。", score: { warm: 0, cool: 1 } }
+            { text: "容易晒成小麦色", score: { warm: 1, cool: 0 } },
+            { text: "还没晒黑就先发红", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "3. 身边的人常说你给人的第一印象是？",
+        question: "3. 别人常说你给人的感觉是？",
         answers: [
-            { text: "沉稳柔和，给人温暖亲切的感觉。", score: { warm: 1, cool: 0 } },
-            { text: "清爽利落，给人干练精致的感觉。", score: { warm: 0, cool: 1 } }
+            { text: "温和、好相处", score: { warm: 1, cool: 0 } },
+            { text: "利落、有点酷", score: { warm: 0, cool: 1 } }
         ]
     },
     {
-        question: "4. 你天生的发色或瞳色更接近以下哪一种？",
+        question: "4. 天生的发色和瞳色更接近哪一种？",
         answers: [
-            { text: "柔和的棕色或偏亮的浅棕色。", score: { warm: 1, cool: 0 } },
-            { text: "纯正的黑色或非常深的黑棕色。", score: { warm: 0, cool: 1 } }
+            { text: "偏浅或偏暖的棕色", score: { warm: 1, cool: 0 } },
+            { text: "黑色，或不泛红的深棕色", score: { warm: 0, cool: 1 } }
         ]
     }
 ];
 
 const results = {
-    spring: { title: "Spring Warm", desc: "你拥有活力四射、温暖明媚的春季暖色气质！蜜桃色、珊瑚色和蜂蜜驼色最能衬托你的魅力。", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
-    summer: { title: "Summer Cool", desc: "你拥有清透、优雅、气质出众的夏季冷色魅力！薰衣草紫和天空蓝与你绝配。", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
-    autumn: { title: "Autumn Warm", desc: "你拥有深邃、丰盈、高级质感的秋季暖色气场！卡其色和酒红色系能将你的魅力发挥到极致。", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
-    winter: { title: "Winter Cool", desc: "你拥有摩登、鲜明、极具个人魅力的冬季冷色气质！纯黑、纯白与藏青色能让你的五官更加立体出众。", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
+    spring: { title: "春季型", desc: "可以先试温暖、明亮、干净的颜色。脸旁边适合放桃色、珊瑚色和浅驼色。", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF"] },
+    summer: { title: "夏季型", desc: "可以先试清凉、柔和的颜色。脸旁边适合放薰衣草紫、玫瑰色和粉蓝。", colors: ["#E8A0BF", "#B9F3FC", "#A7BBC7", "#E1E5EA"] },
+    autumn: { title: "秋季型", desc: "可以先试温暖、浓郁的颜色。脸旁边适合放橄榄绿、陶土色和巧克力棕。", colors: ["#826F66", "#B85C38", "#5C3D2E", "#E0C097"] },
+    winter: { title: "冬季型", desc: "可以先试偏冷、干脆的颜色。脸旁边适合放纯白、藏青和宝蓝。", colors: ["#000000", "#FFFFFF", "#1A1A40", "#7A0BC0"] }
 };
 
 let currentQuestionIndex = 0;
@@ -123,8 +123,10 @@ function showResult(forcedTone = null) {
     const resultData = results[finalTone];
     document.getElementById('result-tags').innerHTML = `<span class="badge">${resultData.title}</span>`;
 
-    document.getElementById('best-color-title').innerText = "为你推荐的最佳色彩搭配";
-    document.getElementById('match-guide-title').innerText = "推荐穿搭与配色指南";
+    document.getElementById('best-color-title').innerText = "可以先试的颜色";
+    document.getElementById('match-guide-title').innerText = "接下来看什么";
+    const L = {"spring": ["春季型", "spring-warm", [["light-spring", "浅春型"], ["true-spring", "暖春型"], ["bright-spring", "净春型"]]], "summer": ["夏季型", "summer-cool", [["light-summer", "浅夏型"], ["true-summer", "冷夏型"], ["soft-summer", "柔夏型"]]], "autumn": ["秋季型", "autumn-warm", [["soft-autumn", "柔秋型"], ["true-autumn", "暖秋型"], ["deep-autumn", "深秋型"]]], "winter": ["冬季型", "winter-cool", [["deep-winter", "深冬型"], ["true-winter", "冷冬型"], ["bright-winter", "净冬型"]]]}[finalTone];
+    document.getElementById('next-links').innerHTML = `<a href="/zh/precision/"><strong>测一测是${L[0]}里的哪一种（12季型测试）</strong></a><br>查看色卡：` + L[2].map(x => `<a href="/zh/precision/#${x[0]}">${x[1]}</a>`).join('、') + `<br><a href="/zh/guide/${L[1]}-guide.html">阅读${L[0]}指南</a>`;
     document.getElementById('result-description').innerText = resultData.desc;
 
     const paletteZone = document.getElementById('color-palette-display');
