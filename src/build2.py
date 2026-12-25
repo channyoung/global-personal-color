@@ -67,6 +67,7 @@ sub('en/guide/index.html','<div class="wrap article-grid">\n','''<div class="wra
 exec(open(H+'/compare.py').read()); VS=compare_pages()
 import guides; guides.run(P,rd,wr,art,TODAY)
 import guides_ko; guides_ko.run(P,rd,wr,art,TODAY)
+import guides_ja; guides_ja.run(P,rd,wr,art,TODAY)
 # ---- other languages: no celebrities sorted into seasons, only the colors
 LABEL={'ko':'네 계절 한눈에 보기','ja':'4つの季節','es':'Las 4 estaciones','zh':'四个季节','de':'Die vier Jahreszeiten','pt':'As 4 estações'}
 for l,t in LABEL.items():
@@ -94,7 +95,7 @@ for l in FMT:
     q=f'{l}/guide/guide.css'; wr(q,rd(q)+'\n/* keep side margins on phones, line the breadcrumb up with the page */\n.wrap.crumb{margin:28px auto 0;}\n@media (max-width:1128px){.wrap.article-header,.wrap.article-body,.wrap.guide-hero,.wrap.article-grid,.related,.cta-card{padding-left:24px;padding-right:24px;}}\nhtml[lang=de] h1{hyphens:auto;overflow-wrap:break-word;}\n.related .article-card h3{text-align:left;margin:0 0 10px;font-size:1.08rem;}\n')
 for q in ('ko/precision/index.html','ko/draping/index.html'): h=rd(q); i=h.index('</style>'); wr(q,h[:i]+'    @media (max-width:700px){.intro{padding-left:24px;padding-right:24px;}}\n    '+h[i:])
 # ---- files for search engines and ads
-new=['/en/seasons/','/en/precision/']+VS+[f'/en/seasons/{k}.html' for k in ORDER]; s=rd('sitemap.xml'); assert not any(B+u in s for u in new)
+new=['/en/seasons/','/en/precision/','/ja/precision/']+VS+[f'/en/seasons/{k}.html' for k in ORDER]; s=rd('sitemap.xml'); assert not any(B+u in s for u in new)
 add='\n  <!-- 12-season palettes and quiz (English) -->\n'+''.join(f'  <url>\n    <loc>{B}{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n' for u in new)
 for u in ['/en/','/en/guide/','/en/about.html','/en/contact.html','/en/terms.html']+[f'/{l}/privacy.html' for l in FMT]+[f'/{l}/{n}.html' for l in INFO for n in ('about','contact','terms')]+[f'/{l}/guide/'+os.path.basename(x) for l in ('en','ko') for x in glob.glob(f'{P}/{l}/guide/*.html') if not x.endswith('index.html')]+[f'/{l}/' for l in LABEL]+['/ko/guide/']:
     s,c=re.subn(r'(<loc>%s</loc>\s*<lastmod>)[^<]+'%re.escape(B+u),r'\g<1>'+TODAY,s); assert c==1,u
@@ -105,6 +106,7 @@ from PIL import Image
 for f in [f'{k}-palette' for k in ORDER]+[c['a']+'-or-'+c['b'] for c in CMP]: Image.open(f'/home/claude/fypc/pins2/{f}.png').convert('RGB').save(f'{P}/images/pins/{f}.jpg',quality=88,subsampling=0,optimize=True)
 exec(open(H+'/wording.py').read())
 exec(open(H+'/home_en.py').read())
+exec(open(H+'/ja_pages.py').read())
 for l in ('ko','en','ja','es','de','pt','zh'): sub(f'{l}/index.html','overflow-x:auto;}','overflow-x:auto;overflow-y:hidden;}')  # no stray scroll bar beside the tabs
 # ---- language links: every page that exists in all seven languages lists all seven (de and pt were missing, guides had none)
 LG=['ko','en','ja','es','zh','de','pt']; every=[f for f in sorted(os.path.relpath(x,P+'/en') for x in glob.glob(P+'/en/**/*.html',recursive=True)) if all(os.path.exists(f'{P}/{l}/{f}') for l in LG) and f!='precision/index.html']; assert len(every)==20,every
