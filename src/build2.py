@@ -91,7 +91,7 @@ wr('sitemap.xml',s.replace('</urlset>',add+'\n</urlset>')); wr('ads.txt','google
 # ---- pins used on the pages
 os.makedirs(P+'/images/pins',exist_ok=True)
 from PIL import Image
-for f in [f'{k}-palette' for k in ORDER]+['soft-autumn-or-soft-summer']: Image.open(f'/home/claude/fypc/pins/{f}.png').convert('RGB').save(f'{P}/images/pins/{f}.jpg',quality=88,subsampling=0,optimize=True)
+for f in [f'{k}-palette' for k in ORDER]+['soft-autumn-or-soft-summer']: Image.open(f'/home/claude/fypc/pins2/{f}.png').convert('RGB').save(f'{P}/images/pins/{f}.jpg',quality=88,subsampling=0,optimize=True)
 exec(open(H+'/wording.py').read())
 # ---- Cloudflare project
 nf=shell('/404.html','Page not found | Find Your Personal Color','This page does not exist or has moved. Start again from the color quiz, the 12 season palettes or the guides on this site.','    <main class="wrap"><div class="article-header"><h1 class="serif">We could not find that page</h1></div><div class="article-body"><p>It may have moved. Try the <a href="/en/precision/">12-season quiz</a>, the <a href="/en/seasons/">season palettes</a> or the <a href="/en/guide/">guides</a>.</p></div></main>',crumb='Not found')

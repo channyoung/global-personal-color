@@ -1,7 +1,7 @@
 S = {}
 S['light-summer'] = dict(
  name='Light Summer', alias='Light Cool Summer', fam='summer', near=['light-spring','true-summer'],
- tag='Pale, cool and airy', dims=(36,90,32),
+ tag='Pale colors with a cool base', dims=(36,90,32),
  intro=["Light Summer is all about lightness. The palette looks like a morning sky: powder blue, shell pink, lilac, and mint with a little milk in it. Dark colors do not make this coloring look dramatic, they make it look small.",
   "It leans cool, though the border with Spring is close, so a touch of warmth is not a disaster. Depth is the part to watch. When an outfit feels wrong, it is usually too dark before it is too warm."],
  signs=["Hair is light: pale to medium ash blonde, or a light brown that was blonde in childhood.","Eyes are light blue, light gray, aqua or soft green.","Brows and lashes are pale enough that you look different without mascara.","Baby blue gets you compliments, black gets you \"are you tired?\""],
@@ -20,7 +20,7 @@ S['light-summer'] = dict(
  faq=[("What can Light Summer wear instead of black?","Dusty navy, light slate or sand rose, depending on how formal the event is."),("Can Light Summer wear white?","Yes. Milk and soft white look better than bright optic white."),("Can someone with deeper skin be Light Summer?","It is less common, because the season is defined by overall lightness. Compare against your own features and not against a chart of faces.")])
 S['light-spring'] = dict(
  name='Light Spring', alias='Light Warm Spring', fam='spring', near=['light-summer','true-spring'],
- tag='Fresh, light and sunny', dims=(66,92,48),
+ tag='Light and warm, like fruit sorbet', dims=(66,92,48),
  intro=["Light Spring looks like fruit sorbet: peach, melon, butter yellow, mint and clear aqua. The colors are warm but thin, as though someone added light to them instead of white paint.",
   "The mistake people make with this season is going too beige. Sand and camel alone can look flat. Light Spring needs a bit of clear color, even in a neutral outfit."],
  signs=["Hair is golden blonde, strawberry blonde or a light golden brown.","Eyes are light and clear: aqua, light green, sky blue or pale hazel.","Skin is fair to light-medium with a peachy glow, and it may freckle.","Peach makes you look awake, and heavy dark colors make you look as if you borrowed them."],
@@ -39,7 +39,7 @@ S['light-spring'] = dict(
  faq=[("Can Light Spring wear black?","Below the waist, yes. Near the face it is the color most worth replacing."),("What neutrals suit Light Spring?","Warm white, light sand, honey beige and soft navy. Keep one clear color in the outfit so they do not go flat."),("Is Light Spring the same as Light Summer?","No. They are neighbors with similar lightness, but Spring is warmer and clearer while Summer is cooler and softer.")])
 S['true-spring'] = dict(
  name='True Spring', alias='Warm Spring', fam='spring', near=['light-spring','bright-spring'],
- tag='Golden, bright and cheerful', dims=(94,66,74),
+ tag='Clear colors with gold in them', dims=(94,66,74),
  intro=["True Spring is sunshine in clothing form. Coral, marigold, leaf green and warm turquoise look friendly on this coloring where they might look childish on others.",
   "The season is warm first and clear second. That is what separates it from Autumn, which shares the golden base but adds brown and depth. When a warm color looks muddy on you, it is probably an Autumn color."],
  signs=["Hair is golden blonde, strawberry, copper or a warm golden brown.","Eyes are bright: clear blue, green, turquoise, amber or light warm brown.","Skin has a peach or golden glow, and cheeks flush warm instead of pink.","Friends describe your best outfits as happy."],
@@ -58,7 +58,7 @@ S['true-spring'] = dict(
  faq=[("Can True Spring wear brown?","Yes, in light golden versions such as tan and camel. Very dark brown can feel heavy."),("What color jeans suit True Spring?","Clear mid-blue denim. Black and gray washes are harder to match with the rest of the palette."),("How is True Spring different from True Autumn?","Both are warm. Spring colors are lighter and clearer, Autumn colors are deeper and earthier.")])
 S['true-winter'] = dict(
  name='True Winter', alias='Cool Winter', fam='winter', near=['deep-winter','bright-winter'],
- tag='Icy, crisp and clear', dims=(4,32,82),
+ tag='Clear, cool colors from ice to black', dims=(4,32,82),
  intro=["True Winter is the season of clean lines. Pure white, true black, royal blue and blue-red: colors that look like printer ink, with nothing mixed in to soften them.",
   "It is the coolest season of the twelve, so even small amounts of yellow are noticeable. A cream sweater that flatters most people can look slightly stained here, and a plain white shirt can look like a styling decision."],
  signs=["Hair is black, dark brown without gold, or striking silver or white.","Eyes are icy blue, cool gray, dark brown or black-brown, with a sharp edge to the iris.","Skin has a blue, pink or olive-cool cast at any depth.","People remember what you were wearing when it was black and white."],
@@ -77,7 +77,7 @@ S['true-winter'] = dict(
  faq=[("Can True Winter wear pastels?","Icy versions, yes. They should look like white paper with a colored light on it. Creamy pastels are a poor fit."),("Can True Winter wear gold jewelry?","White metals are easier. If you wear gold, keep the outfit black or white so it looks deliberate."),("Is True Winter the same as Cool Winter?","Yes, both names describe the same season.")])
 S['bright-spring'] = dict(
  name='Bright Spring', alias='Clear Spring', fam='spring', near=['bright-winter','true-spring'],
- tag='Vivid, warm and high energy', dims=(62,54,96),
+ tag='Warm colors at full strength', dims=(62,54,96),
  intro=["Bright Spring needs color at full volume. Hot coral, lime, turquoise and clear yellow look balanced on this coloring, while dusty versions of the same shades look like they have been through the wash too many times.",
   "Clarity is the main feature and warmth is secondary, so a few cool brights work too. The season shares a border with Bright Winter, and people near the line can borrow freely."],
  signs=["Eyes are the first thing people notice: jewel-like green, blue, turquoise or bright hazel.","There is a clear contrast between hair and skin, often dark hair with light or vivid eyes.","Skin looks clear and a little warm at any depth.","Beige makes you invisible."],
@@ -86,17 +86,17 @@ S['bright-spring'] = dict(
  accents=["Neon Coral#FF6B5E","Emerald Pop#00B36B","Electric Blue#1466F0"], lips=["Poppy Red#EA2F2A","Hot Coral Lip#F4523F","Bright Rose#EC4377"],
  avoid=["Dusty Rose#C08A93","Mushroom#B5A48F","Sage#A3AC8A","Taupe#8C7B70"],
  why="None of these is ugly. They are only grayed, and gray is what makes Bright Spring look tired.",
- swaps=[("Taupe#8C7B70","Bright Navy#17356E","Use navy as your base neutral. It is clear enough to keep up with you."),("Sage#A3AC8A","Kelly Green#00A651","Do not be shy with green."),("Dusty Rose#C08A93","Bright Pink#FF4F93","If you like pink, take the one you think is too much."),("Mustard#CF9A1D","Clear Yellow#FFE02E","Lemon-clear yellow works where mustard drags.")],
+ swaps=[("Taupe#8C7B70","Bright Navy#17356E","Use navy as your base neutral. It is clear enough to keep up with you."),("Sage#A3AC8A","Kelly Green#00A651","Do not be shy with green."),("Dusty Rose#C08A93","Bright Pink#FF4F93","If you like pink, go one shade brighter than feels safe."),("Mustard#CF9A1D","Clear Yellow#FFE02E","Lemon-clear yellow works where mustard drags.")],
  makeup="Pick one bright point. Poppy, hot coral or bright rose lips with a clean eye, or a flash of turquoise liner with a sheer lip. Muddy contour and brown nudes tend to dull the face.",
  hair="Clear, shiny color: rich warm brown, golden blonde or bright copper. Smoky, dusty and heavily ashed shades work against you.",
- metals="Polished gold and shiny silver both work, because shine matters more than temperature here. Bright enamel is a good everyday option.",
+ metals="Polished gold and shiny silver both work here. Matte metal is the one to skip. Bright enamel is a good everyday option.",
  outfits=[("Weekday desk",["Bright Navy#17356E","Bright Ivory#FFFBEF","Hot Coral#FF5A46"],"Navy suit, ivory shirt, hot coral bag. One bright piece is enough at work."),("Weekend errands",["Clear Beige#E5CDA4","Turquoise#00BFC4","Bright Ivory#FFFBEF"],"Clear beige shorts with a turquoise shirt."),("Dinner out",["Poppy#F7362C","Dark Cocoa#3A2720","Clear Yellow#FFE02E"],"Poppy red dress, dark cocoa heels, a small yellow clutch."),("Wedding guest",["Azure#1E90F0","Bright Pink#FF4F93","Clear Beige#E5CDA4"],"Azure with bright pink accents. You are allowed to be the colorful guest.")],
  confuse=[("bright-winter","Compare hot coral with magenta. Coral lifting your eyes points to Spring, magenta points to Winter."),("true-spring","If golden tan and camel look good on you, you may be True Spring. Bright Spring finds them a bit sleepy.")],
  shop="Sportswear brands use clear dyes, so check them when fashion shops are having a dusty season.",
  faq=[("Can Bright Spring wear black?","More easily than the other Springs, especially next to one vivid color. Bright navy is still softer on the face."),("Do I have to wear bright colors every day?","No. Wear clear neutrals such as navy and bright ivory, then add one saturated piece."),("Is Bright Spring the same as Clear Spring?","Yes, the two names mean the same season.")])
 S['bright-winter'] = dict(
  name='Bright Winter', alias='Clear Winter', fam='winter', near=['bright-spring','true-winter'],
- tag='Electric, cool and sharp', dims=(36,42,98),
+ tag='Cool colors at full strength', dims=(36,42,98),
  intro=["Bright Winter is the most vivid season on the chart. Hot pink, electric blue, clear violet and lemon look like light sources, and this is the one coloring that does not get outshone by them.",
   "It keeps the cool base of Winter and adds the sparkle of Spring. Soft and blended is not the goal. Contrast is, whether that comes from black and white or from two brights side by side."],
  signs=["Eyes look almost lit from inside: icy blue, violet-blue, bright green or a very clear dark brown.","Hair is dark brown to black, and the gap between hair, skin and eyes is obvious.","Skin looks clear, with a cool or neutral cast at any depth.","A bright lipstick makes the rest of your makeup unnecessary."],
