@@ -86,10 +86,12 @@ header{padding:26px 0 0;}
 @media (max-width:700px){.related-grid{grid-template-columns:1fr;}}
 
 footer{padding:40px 0 56px;margin-top:8px;border-top:1px solid var(--border);text-align:center;}
-footer .flinks a{color:var(--ink-soft);text-decoration:none;font-size:0.85rem;margin:0 10px;}
+footer .flinks a{display:inline-block;white-space:nowrap;color:var(--ink-soft);text-decoration:none;font-size:0.85rem;margin:0 10px;}
 footer .flinks a:hover{color:var(--brand);}
 footer .fcopy{margin-top:14px;font-size:0.78rem;color:var(--ink-faint);}
 
 /* keep side margins on phones, line the breadcrumb up with the page */
 .wrap.crumb{margin:28px auto 0;}
 @media (max-width:1128px){.wrap.article-header,.wrap.article-body,.wrap.guide-hero,.wrap.article-grid,.related,.cta-card{padding-left:24px;padding-right:24px;}}
+html[lang=de] h1{hyphens:auto;overflow-wrap:break-word;}
+.related .article-card h3{text-align:left;margin:0 0 10px;font-size:1.08rem;}
