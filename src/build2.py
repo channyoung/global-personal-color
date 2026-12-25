@@ -93,6 +93,7 @@ os.makedirs(P+'/images/pins',exist_ok=True)
 from PIL import Image
 for f in [f'{k}-palette' for k in ORDER]+['soft-autumn-or-soft-summer']: Image.open(f'/home/claude/fypc/pins2/{f}.png').convert('RGB').save(f'{P}/images/pins/{f}.jpg',quality=88,subsampling=0,optimize=True)
 exec(open(H+'/wording.py').read())
+for l in ('ko','en','ja','es','de','pt','zh'): sub(f'{l}/index.html','overflow-x:auto;}','overflow-x:auto;overflow-y:hidden;}')  # no stray scroll bar beside the tabs
 # ---- Cloudflare project
 nf=shell('/404.html','Page not found | Find Your Personal Color','This page does not exist or has moved. Start again from the color quiz, the 12 season palettes or the guides on this site.','    <main class="wrap"><div class="article-header"><h1 class="serif">We could not find that page</h1></div><div class="article-body"><p>It may have moved. Try the <a href="/en/precision/">12-season quiz</a>, the <a href="/en/seasons/">season palettes</a> or the <a href="/en/guide/">guides</a>.</p></div></main>',crumb='Not found')
 wr('404.html',re.sub(r'\s*<link rel="canonical"[^>]*>','',nf).replace('content="index, follow, max-image-preview:large"','content="noindex"'))
