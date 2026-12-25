@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人色彩测试 | 找到最适合你的四季色彩 | Find Your Personal Color</title>
-    <meta name="description" content="免费在线个人色彩测试。通过简单的视觉问答和AI拍照分析，找到属于你的春夏秋冬色彩类型，获取专属配色方案与穿搭指南。">
+    <meta name="description" content="免费在线个人色彩测试。通过简单的视觉问答和照片色彩检测，找到属于你的春夏秋冬色彩类型，获取专属配色方案与穿搭指南。">
     <link rel="canonical" href="https://findyourpersonalcolor.com/zh/">
     <link rel="alternate" hreflang="ko" href="https://findyourpersonalcolor.com/ko/">
     <link rel="alternate" hreflang="en" href="https://findyourpersonalcolor.com/en/">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Find Your Personal Color">
     <meta property="og:title" content="个人色彩测试 | 找到最适合你的四季色彩">
-    <meta property="og:description" content="通过视觉问答和AI智能拍照分析，快速免费诊断你的个人色彩。">
+    <meta property="og:description" content="通过视觉问答和照片色彩检测，快速免费诊断你的个人色彩。">
     <meta property="og:url" content="https://findyourpersonalcolor.com/zh/">
     <meta property="og:image" content="https://findyourpersonalcolor.com/images/og-image.png">
     <meta property="og:locale" content="zh_CN">
@@ -29,7 +29,7 @@
     <meta property="og:locale:alternate" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="个人色彩测试 | 找到最适合你的四季色彩">
-    <meta name="twitter:description" content="通过视觉问答和AI智能拍照分析，快速免费诊断你的个人色彩。">
+    <meta name="twitter:description" content="通过视觉问答和照片色彩检测，快速免费诊断你的个人色彩。">
     <meta name="twitter:image" content="https://findyourpersonalcolor.com/images/og-image.png">
     <script type="application/ld+json">
     {
@@ -37,7 +37,7 @@
       "@type": "WebApplication",
       "name": "Find Your Personal Color",
       "url": "https://findyourpersonalcolor.com/zh/",
-      "description": "免费在线个人色彩测试。通过简单的视觉问答和AI拍照分析，找到属于你的春夏秋冬色彩类型，获取专属配色方案与穿搭指南。",
+      "description": "免费在线个人色彩测试。通过简单的视觉问答和照片色彩检测，找到属于你的春夏秋冬色彩类型，获取专属配色方案与穿搭指南。",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any",
       "inLanguage": "zh",
@@ -56,7 +56,7 @@
         },
         {
           "@type": "Question",
-          "name": "AI摄像头分析是如何工作的？",
+          "name": "照片色彩检测是如何工作的？",
           "acceptedAnswer": { "@type": "Answer", "text": "系统会计算你面部像素的RGB平均值，从而即时匹配相应的季节色彩类型。" }
         }
       ]
@@ -235,7 +235,7 @@
         <div class="tabs">
             <a class="tab" href="#guide">个人色彩指南</a>
             <a class="tab" href="#quiz-container">诊断</a>
-            <a class="tab" href="#analysis-card-zone">AI</a>
+            <a class="tab" href="#analysis-card-zone">照片</a>
             <a class="tab" href="#faq">FAQ</a>
         </div>
     </div>
@@ -284,7 +284,7 @@
 
     <section class="wrap block" id="analysis-card-zone">
         <div class="card-panel">
-            <h3 class="panel-title">📸 AI智能分析诊断 (Beta)</h3>
+            <h3 class="panel-title">照片色彩检测（测试版）</h3>
             <p class="panel-sub">为了保证分析准确，请使用光线充足、正面清晰的照片。数据绝不会保存在外部服务器上。</p>
 
             <button id="init-cam-btn" class="btn action-btn">开启实时摄像头</button>
@@ -297,10 +297,10 @@
                     <video id="webcam" autoplay playsinline muted></video>
                     <div class="face-overlay"></div>
                 </div>
-                <button id="capture-btn" class="btn">📸 拍照并进行AI分析</button>
+                <button id="capture-btn" class="btn">拍照检测色彩</button>
             </div>
 
-            <div id="camera-loading" class="hidden">⏳ AI正在实时分析肤色中...</div>
+            <div id="camera-loading" class="hidden">正在读取照片中的颜色...</div>
             <canvas id="calc-canvas" class="hidden"></canvas>
         </div>
     </section>
@@ -313,7 +313,7 @@
                 <p>这是一种寻找与你天生肤色最协调的最佳色彩的方法。</p>
             </details>
             <details>
-                <summary>AI摄像头分析是如何工作的？</summary>
+                <summary>照片色彩检测是如何工作的？</summary>
                 <p>系统会计算你面部像素的RGB平均值，从而即时匹配相应的季节色彩类型。</p>
             </details>
         </div>

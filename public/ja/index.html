@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>パーソナルカラー診断テスト｜自分に似合う色を見つけよう | Find Your Personal Color</title>
-    <meta name="description" content="4つの簡単な質問とAI写真分析で、スプリング・サマー・オータム・ウィンターのどれに当てはまるか無料で診断。あなたに似合うカラーパレットとスタイリングガイドもご紹介します。">
+    <meta name="description" content="4つの簡単な質問と写真のカラーチェックで、スプリング・サマー・オータム・ウィンターのどれに当てはまるか無料で診断。あなたに似合うカラーパレットとスタイリングガイドもご紹介します。">
     <link rel="canonical" href="https://findyourpersonalcolor.com/ja/">
     <link rel="alternate" hreflang="ko" href="https://findyourpersonalcolor.com/ko/">
     <link rel="alternate" hreflang="en" href="https://findyourpersonalcolor.com/en/">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Find Your Personal Color">
     <meta property="og:title" content="パーソナルカラー診断テスト｜自分に似合う色を見つけよう">
-    <meta property="og:description" content="簡単な質問とAIカメラ分析で、あなたのパーソナルカラーを無料で診断します。">
+    <meta property="og:description" content="簡単な質問と写真のカラーチェックで、あなたのパーソナルカラーを無料で診断します。">
     <meta property="og:url" content="https://findyourpersonalcolor.com/ja/">
     <meta property="og:image" content="https://findyourpersonalcolor.com/images/og-image.png">
     <meta property="og:locale" content="ja_JP">
@@ -29,7 +29,7 @@
     <meta property="og:locale:alternate" content="zh_CN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="パーソナルカラー診断テスト｜自分に似合う色を見つけよう">
-    <meta name="twitter:description" content="簡単な質問とAIカメラ分析で、あなたのパーソナルカラーを無料で診断します。">
+    <meta name="twitter:description" content="簡単な質問と写真のカラーチェックで、あなたのパーソナルカラーを無料で診断します。">
     <meta name="twitter:image" content="https://findyourpersonalcolor.com/images/og-image.png">
     <script type="application/ld+json">
     {
@@ -37,7 +37,7 @@
       "@type": "WebApplication",
       "name": "Find Your Personal Color",
       "url": "https://findyourpersonalcolor.com/ja/",
-      "description": "4つの簡単な質問とAI写真分析で、スプリング・サマー・オータム・ウィンターのどれに当てはまるか無料で診断。あなたに似合うカラーパレットとスタイリングガイドもご紹介します。",
+      "description": "4つの簡単な質問と写真のカラーチェックで、スプリング・サマー・オータム・ウィンターのどれに当てはまるか無料で診断。あなたに似合うカラーパレットとスタイリングガイドもご紹介します。",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any",
       "inLanguage": "ja",
@@ -56,7 +56,7 @@
         },
         {
           "@type": "Question",
-          "name": "AIカメラ分析はどのように機能しますか？",
+          "name": "写真のカラーチェックはどのような仕組みですか？",
           "acceptedAnswer": { "@type": "Answer", "text": "顔部分のピクセルのRGB値を計算し、瞬時に似合う季節パレットを提案します。" }
         }
       ]
@@ -235,7 +235,7 @@
         <div class="tabs">
             <a class="tab" href="#guide">パーソナルカラーガイド</a>
             <a class="tab" href="#quiz-container">診断</a>
-            <a class="tab" href="#analysis-card-zone">AI</a>
+            <a class="tab" href="#analysis-card-zone">写真</a>
             <a class="tab" href="#faq">FAQ</a>
         </div>
     </div>
@@ -284,7 +284,7 @@
 
     <section class="wrap block" id="analysis-card-zone">
         <div class="card-panel">
-            <h3 class="panel-title">📸 AIスマート分析 (Beta)</h3>
+            <h3 class="panel-title">写真のカラーチェック（ベータ版）</h3>
             <p class="panel-sub">正確な分析のため、正面から明るく撮影された写真をご使用ください。データが外部サーバーに保存されることは一切ありません。</p>
 
             <button id="init-cam-btn" class="btn action-btn">リアルタイムカメラを起動する</button>
@@ -297,10 +297,10 @@
                     <video id="webcam" autoplay playsinline muted></video>
                     <div class="face-overlay"></div>
                 </div>
-                <button id="capture-btn" class="btn">📸 撮影してAI分析する</button>
+                <button id="capture-btn" class="btn">撮影して色を確認する</button>
             </div>
 
-            <div id="camera-loading" class="hidden">⏳ AIが肌トーンをリアルタイム分析中...</div>
+            <div id="camera-loading" class="hidden">写真の色を読み取っています...</div>
             <canvas id="calc-canvas" class="hidden"></canvas>
         </div>
     </section>
@@ -313,7 +313,7 @@
                 <p>生まれ持った肌のトーンと調和する最適な色を見つけるプロセスです。</p>
             </details>
             <details>
-                <summary>AIカメラ分析はどのように機能しますか？</summary>
+                <summary>写真のカラーチェックはどのような仕組みですか？</summary>
                 <p>顔部分のピクセルのRGB値を計算し、瞬時に似合う季節パレットを提案します。</p>
             </details>
         </div>
